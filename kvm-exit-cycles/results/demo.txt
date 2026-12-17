@@ -1,0 +1,25 @@
+KVM API version: 12
+KVM_GET_VCPU_MMAP_SIZE: 12288
+guest: 37 bytes at GPA 0x1000, memory 1 MiB, mode demo
+exit  1 KVM_EXIT_IO       port=0xe9 dir=out size=1 count=1 data=0x42 rip=0x1002
+exit  2 KVM_EXIT_MMIO     gpa=0x100000 len=4 read data=00100000 rip=0x1004
+exit  3 KVM_EXIT_X86_RDMSR index=0xdeadbeef data=0x0 reason=0x2 rip=0x1015
+exit  4 KVM_EXIT_X86_WRMSR index=0xdeadbeef data=0x0 reason=0x2 rip=0x1020
+exit  5 KVM_EXIT_HLT      rip=0x1023
+total exits logged: 5
+  vcpu stats: num_desc=45 name_size=48 id=kvm-19725/vcpu-0
+    pf_taken                     2
+    pf_fixed                     1
+    pf_emulate                   1
+    pf_mmio_spte_created         1
+    tlb_flush                    2
+    exits                        7
+    io_exits                     1
+    mmio_exits                   1
+    halt_exits                   1
+    host_state_reload            5
+    fpu_reload                   5
+    insn_emulation               1
+    req_event                    1
+  vm stats: num_desc=15 name_size=48 id=kvm-19725
+    pages_4k                     1

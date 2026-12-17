@@ -1,0 +1,27 @@
+| label | code | naive | v1 | trav | rce | path |
+|---|---|---|---|---|---|---|
+| benign-root | 200 | . | . | . | . | `/` |
+| benign-index | 200 | . | . | . | . | `/index.html` |
+| benign-pct-dot | 404 | . | Y | . | . | `/files/readme%2etxt` |
+| benign-query | 200 | . | Y | . | . | `/?next=/.%2e/.%2e/etc/passwd` |
+| benign-query2 | 404 | . | Y | . | . | `/search?q=/.%2e/.%2e/etc/passwd` |
+| benign-body | 200 | . | . | . | . | `/files/` |
+| benign-dotdot | 404 | . | . | . | . | `/files/foo/../bar` |
+| benign-slashdot | 404 | . | . | . | . | `/files/./bar` |
+| 49-read-mix | 200 | . | Y | Y | . | `/files/.%2e/.%2e/.%2e/.%2e/etc/passwd` |
+| 49-read-both | 200 | . | Y | Y | . | `/files/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd` |
+| 49-read-upper | 200 | . | Y | Y | . | `/files/.%2E/.%2E/.%2E/.%2E/etc/passwd` |
+| 49-read-mixed | 200 | . | Y | Y | . | `/files/%2e%2e/.%2e/%2e%2e/%2e%2e/etc/passwd` |
+| 49-rce | 200 | . | Y | Y | Y | `/cgi-bin/.%2e/.%2e/.%2e/.%2e/bin/sh` |
+| 50-read-double | 200 | . | . | Y | . | `/files/.%%32%65/.%%32%65/.%%32%65/.%%32%65/etc/passwd` |
+| 50-rce-double | 200 | . | . | Y | Y | `/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/bin/sh` |
+| 50-read-single | 400 | . | Y | Y | . | `/files/.%2e/.%2e/.%2e/.%2e/etc/passwd` |
+| 49-read-dbl | 200 | . | . | Y | . | `/files/.%%32%65/.%%32%65/.%%32%65/.%%32%65/etc/passwd` |
+| 49-read-pct2 | 200 | . | . | Y | . | `/files/.%2%65/.%2%65/.%2%65/.%2%65/etc/passwd` |
+| 49-read-upper2 | 200 | . | . | Y | . | `/files/.%%32%45/.%%32%45/.%%32%45/.%%32%45/etc/passwd` |
+| 49-read-mixed2 | 200 | . | Y | Y | . | `/files/%2e%%32%65/%2e%%32%65/%2e%%32%65/%2e%%32%65/etc/passwd` |
+| 49-read-literal2 | 200 | . | . | Y | . | `/files/.%%32e/.%%32e/.%%32e/.%%32e/etc/passwd` |
+| 50-read-upper2 | 200 | . | . | Y | . | `/files/.%%32%45/.%%32%45/.%%32%45/.%%32%45/etc/passwd` |
+| 50-read-mixed2 | 200 | . | Y | Y | . | `/files/%2e%%32%65/%2e%%32%65/%2e%%32%65/%2e%%32%65/etc/passwd` |
+| 50-read-pct2 | 200 | . | . | Y | . | `/files/.%2%65/.%2%65/.%2%65/.%2%65/etc/passwd` |
+| 50-rce-mixed2 | 200 | . | Y | Y | Y | `/cgi-bin/%2e%%32%65/%2e%%32%65/%2e%%32%65/%2e%%32%65/bin/sh` |

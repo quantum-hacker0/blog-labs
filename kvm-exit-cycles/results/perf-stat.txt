@@ -1,0 +1,13 @@
+# Stock 6.8.0-149-generic run reported in the post (1,000,000 iterations, taskset -c 2).
+# scripts/run-benchmarks.sh regenerates fresh counts on your machine; run-to-run
+# variation comes from CPU frequency and load.
+
+=== io ===
+cycles        3,786,191,068
+instructions  4,351,617,558
+=== mmio ===
+cycles        5,538,479,984
+instructions  8,287,463,860
+=== cpuid ===
+cycles        1,328,001,573
+instructions  1,568,020,450

@@ -1,0 +1,24 @@
+--- /home/quantum_hacker/.claude/jobs/274792c7/tmp/snortpost/httpd-2.4.50/server/request.c	2021-08-10 04:27:18.000000000 -0400
++++ /home/quantum_hacker/.claude/jobs/274792c7/tmp/snortpost/httpd-2.4.51/server/request.c	2021-10-07 08:27:43.000000000 -0400
+@@ -241,14 +241,15 @@
+     /* Ignore URL unescaping for translated URIs already */
+     if (access_status != DONE && r->parsed_uri.path) {
+         core_dir_config *d = ap_get_core_module_config(r->per_dir_config);
+-
+-        if (d->allow_encoded_slashes) {
+-            access_status = ap_unescape_url_keep2f(r->parsed_uri.path,
+-                                                   d->decode_encoded_slashes);
++        /* Unreserved chars were already decoded by ap_normalize_path() */
++        unsigned int unescape_flags = AP_UNESCAPE_URL_KEEP_UNRESERVED;
++        if (!d->allow_encoded_slashes) {
++            unescape_flags |= AP_UNESCAPE_URL_FORBID_SLASHES;
+         }
+-        else {
+-            access_status = ap_unescape_url(r->parsed_uri.path);
++        else if (!d->decode_encoded_slashes) {
++            unescape_flags |= AP_UNESCAPE_URL_KEEP_SLASHES;
+         }
++        access_status = ap_unescape_url_ex(r->parsed_uri.path, unescape_flags);
+         if (access_status) {
+             if (access_status == HTTP_NOT_FOUND) {
+                 if (! d->allow_encoded_slashes) {

@@ -1,0 +1,16 @@
+total exits logged: 1000001
+  vcpu stats: num_desc=45 name_size=48 id=kvm-19728/vcpu-0
+    pf_taken                     1
+    pf_fixed                     1
+    tlb_flush                    2
+    exits                        1000583
+    io_exits                     1000000
+    halt_exits                   1
+    irq_exits                    581
+    host_state_reload            1000003
+    fpu_reload                   1000001
+    req_event                    1
+    preemption_reported          1
+    preemption_other             1
+  vm stats: num_desc=15 name_size=48 id=kvm-19728
+    pages_4k                     1

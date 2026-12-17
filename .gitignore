@@ -1,0 +1,22 @@
+# Generated / large lab artifacts
+__pycache__/
+*.pyc
+*.o
+*.skel.h
+vmlinux.h
+*.bin
+*.data
+*.gguf
+access.log
+kvmlab
+scan
+genlog
+execsnoop
+hidepid
+execveat_test
+*.bak
+*.good
+models/
+
+# OS/editor
+.DS_Store

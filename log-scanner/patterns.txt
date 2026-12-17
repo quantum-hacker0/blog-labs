@@ -1,0 +1,8 @@
+Failed password
+Accepted password
+sudo:
+session opened
+GET /admin
+Connection reset
+Invalid user
+root:

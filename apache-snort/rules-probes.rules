@@ -1,0 +1,6 @@
+alert tcp any any -> any any (msg:"Q1 /files/"; flow:established,to_server; content:"/files/"; http_raw_uri; sid:9000401; rev:1;)
+alert tcp any any -> any any (msg:"Q2 /etc/"; flow:established,to_server; content:"/etc/"; http_raw_uri; sid:9000402; rev:1;)
+alert tcp any any -> any any (msg:"Q3 passwd"; flow:established,to_server; content:"passwd"; http_raw_uri; sid:9000403; rev:1;)
+alert tcp any any -> any any (msg:"Q4 GET"; flow:established,to_server; content:"GET"; sid:9000404; rev:1;)
+alert tcp any any -> any any (msg:"Q5 HTTP"; flow:established,to_server; content:"HTTP"; sid:9000405; rev:1;)
+alert tcp any any -> any any (msg:"Q6 /files/."; flow:established,to_server; content:"/files/."; http_raw_uri; sid:9000406; rev:1;)

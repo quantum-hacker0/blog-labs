@@ -1,0 +1,33 @@
+# kernel: 6.8.0-149-generic
+# log: access.log (1073741824 bytes)
+# patterns: 8
+
+== read + naive
+mode=read algo=naive threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=1.0691s throughput=0.94 GiB/s
+== mmap + naive
+mode=mmap algo=naive threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=1.0143s throughput=0.99 GiB/s
+== mmap + dispatch
+mode=mmap algo=dispatch threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.7891s throughput=1.27 GiB/s
+== read + dispatch
+mode=read algo=dispatch threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.8339s throughput=1.20 GiB/s
+== mmap + avx2
+mode=mmap algo=avx2 threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.3950s throughput=2.53 GiB/s
+== read + avx2
+mode=read algo=avx2 threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.4421s throughput=2.26 GiB/s
+== mmap + avx2b
+mode=mmap algo=avx2b threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.3310s throughput=3.02 GiB/s
+== read + avx2b
+mode=read algo=avx2b threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.3773s throughput=2.65 GiB/s
+== mmap + avx2b + MAP_POPULATE
+mode=mmap algo=avx2b threads=1 populate=1 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.3099s throughput=3.23 GiB/s
+== mmap + avx2b + threads 2/4/8/12
+mode=mmap algo=avx2b threads=2 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.1898s throughput=5.27 GiB/s
+mode=mmap algo=avx2b threads=4 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.1438s throughput=6.95 GiB/s
+mode=mmap algo=avx2b threads=8 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.0949s throughput=10.54 GiB/s
+mode=mmap algo=avx2b threads=12 populate=0 madvise=- drop=0 bytes=1073741824 matches=5242880 time=0.0800s throughput=12.50 GiB/s
+== mmap + avx2b + drop (cold cache)
+mode=mmap algo=avx2b threads=1 populate=0 madvise=- drop=1 bytes=1073741824 matches=5242880 time=0.5806s throughput=1.72 GiB/s
+== mmap + avx2 + 1 pattern
+mode=mmap algo=avx2 threads=1 populate=0 madvise=- drop=0 bytes=1073741824 matches=1048576 time=0.1259s throughput=7.94 GiB/s
+== GNU grep, 8 patterns
+5242880
