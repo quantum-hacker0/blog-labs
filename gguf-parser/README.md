@@ -1,6 +1,6 @@
 # gguf-parser
 
-Lab files for [Inside a GGUF file: 24 bytes, 33 keys, 272 tensors](https://ahmedmemon.io/posts/inside-a-gguf-file/).
+Lab files for [Inside a GGUF file: 24 bytes, 33 keys, 272 tensors](https://ahmedmemon.io/posts/inside-a-gguf-file/), [Q4_0 vs Q8_0](https://ahmedmemon.io/posts/gguf-quantization-q4-0-vs-q8-0/), and [A GGUF parser in Python is 63 lines of struct.unpack](https://ahmedmemon.io/posts/parse-gguf-python/).
 
 A standard-library GGUF reader and the scripts used to produce the numbers in the post.
 
@@ -8,7 +8,8 @@ A standard-library GGUF reader and the scripts used to produce the numbers in th
 
 There are two versions, matching the two roles in the post:
 
-- `ggufdump_short.py` — the 84-line reader printed inline in the post. Standalone; run it directly on a file.
+- `gguf_read.py` — the 63-line `parse()` reader from the parser post, with a `--tensors` CLI.
+- `ggufdump_short.py` — the 84-line reader printed inline in the format post. Standalone; run it directly on a file.
 - `ggufdump.py` — the extended 150-line reader with a larger type table, argparse, and a `parse()` function returning a dict. `blocks.py`, `embeddings.py`, `layout.py`, and `stats.py` import `parse()` from this file.
 
 Both support `--tensors`; the short one reads it from `sys.argv[2:]` and the extended one via argparse.
@@ -43,6 +44,7 @@ The scripts read the model directory from `MODELS_DIR` (default: `models`). The 
 ```bash
 python3 -m pip install -r requirements.txt   # numpy, for blocks.py / embeddings.py
 
+python3 gguf_read.py models/SmolLM2-135M-Instruct-f16.gguf --tensors | head -12
 python3 ggufdump_short.py models/SmolLM2-135M-Instruct-f16.gguf --tensors | head -12
 python3 ggufdump.py models/SmolLM2-135M-Instruct-f16.gguf --tensors | head -20
 
@@ -62,6 +64,7 @@ python3 quant_check.py models/SmolLM2-135M-Instruct-Q8_0.gguf --ref models/SmolL
 
 | File | What it is |
 | --- | --- |
+| `gguf_read.py` | The 63-line parser from the parser post (`parse()` plus CLI) |
 | `ggufdump.py` | Extended reader (`parse()`, full type table, argparse) |
 | `ggufdump_short.py` | The 84-line reader shown in the post |
 | `blocks.py` | Hand-decodes Q8_0/Q4_0 blocks and compares to `f16` |
