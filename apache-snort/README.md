@@ -1,6 +1,6 @@
 # apache-snort
 
-Lab files for [From CVE-2021-41773 to a Snort signature](https://ahmedmemon.io/posts/from-cve-2021-41773-to-snort-signature/) and [Snort vs Suricata: one CVE-2021-41773 rule catches 17 of 17 in both](https://ahmedmemon.io/posts/snort-vs-suricata-cve-2021-41773/).
+Lab files for [From CVE-2021-41773 to a Snort signature](https://ahmedmemon.io/posts/from-cve-2021-41773-to-snort-signature/), [Snort vs Suricata: one CVE-2021-41773 rule catches 17 of 17 in both](https://ahmedmemon.io/posts/snort-vs-suricata-cve-2021-41773/), and [A Snort rule checklist](https://ahmedmemon.io/posts/snort-rule-checklist/).
 
 The three-container httpd lab, the 25-request pcap, the Snort and Suricata configs and rules, and the scripts that build the alert matrices.
 
