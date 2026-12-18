@@ -1,0 +1,4 @@
+alert tcp any any -> any any (msg:"B1 dotdot http_uri"; flow:established,to_server; content:".."; http_uri; sid:2300001; rev:1;)
+alert tcp any any -> any any (msg:"B2 filesdotdot http_uri"; flow:established,to_server; content:"/files/.."; http_uri; sid:2300002; rev:1;)
+alert tcp any any -> any any (msg:"B3 filespct http_uri"; flow:established,to_server; content:"/files/%"; http_uri; sid:2300003; rev:1;)
+alert tcp any any -> any any (msg:"B4 pct2e http_uri"; flow:established,to_server; content:"%2e"; http_uri; sid:2300004; rev:1;)

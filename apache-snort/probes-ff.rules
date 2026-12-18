@@ -1,0 +1,2 @@
+alert tcp any any -> any any (msg:"FF norm"; flow:established,to_server; pcre:"/\xff/U"; sid:3400001; rev:1;)
+alert tcp any any -> any any (msg:"FF raw"; flow:established,to_server; pcre:"/\xff/I"; sid:3400002; rev:1;)

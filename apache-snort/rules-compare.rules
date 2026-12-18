@@ -1,0 +1,7 @@
+alert tcp any any -> any any (msg:"P1 pct2e http_uri"; flow:established,to_server; content:"%2e"; http_uri; nocase; sid:2200001; rev:1;)
+alert tcp any any -> any any (msg:"P4 pct2e http_raw_uri"; flow:established,to_server; content:"%2e"; http_raw_uri; nocase; sid:2200004; rev:1;)
+alert tcp any any -> any any (msg:"P5 files http_uri"; flow:established,to_server; content:"/files/"; http_uri; nocase; sid:2200005; rev:1;)
+alert tcp any any -> any any (msg:"P6 etcpasswd http_uri"; flow:established,to_server; content:"/etc/passwd"; http_uri; nocase; sid:2200006; rev:1;)
+alert tcp any any -> any any (msg:"P7 binsh http_uri"; flow:established,to_server; content:"/bin/sh"; http_uri; nocase; sid:2200007; rev:1;)
+alert tcp any any -> any any (msg:"P8 pcre U"; flow:established,to_server; pcre:"/^(?:[^?]*\/)(?!(?:\.\.)(?:\/|\?|$))(?:\.|%(?:2|%32)(?:e|%65|%45)){2}(?:\/|\?|$)/iU"; sid:2200008; rev:1;)
+alert tcp any any -> any any (msg:"P9 pcre I"; flow:established,to_server; pcre:"/^(?:[^?]*\/)(?!(?:\.\.)(?:\/|\?|$))(?:\.|%(?:2|%32)(?:e|%65|%45)){2}(?:\/|\?|$)/iI"; sid:2200009; rev:1;)

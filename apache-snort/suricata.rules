@@ -1,0 +1,6 @@
+# Suricata 8.0.9 equivalents of the four Snort rules in rules-final.rules.
+# sids 2000001-2000004 mirror Snort sids 1000001-1000004.
+alert tcp any any -> any any (msg:"Apache traversal attempt"; flow:established,to_server; content:"%2e"; http_uri; nocase; sid:2000001; rev:1;)
+alert tcp any any -> any any (msg:"CVE-2021-41773 traversal attempt (v1)"; flow:established,to_server; content:"%2e"; http_raw_uri; nocase; sid:2000002; rev:1;)
+alert tcp any any -> any any (msg:"CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt"; flow:established,to_server; pcre:"/^(?:[^?]*\/)(?!(?:\.\.)(?:\/|\?|$))(?:\.|%(?:2|%32)(?:e|%65|%45)){2}(?:\/|\?|$)/iI"; classtype:web-application-attack; sid:2000003; rev:1;)
+alert tcp any any -> any any (msg:"CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 traversal RCE attempt via cgi-bin"; flow:established,to_server; content:"/cgi-bin/"; http_raw_uri; nocase; pcre:"/^(?:[^?]*\/)(?!(?:\.\.)(?:\/|\?|$))(?:\.|%(?:2|%32)(?:e|%65|%45)){2}(?:\/|\?|$)/iI"; classtype:web-application-attack; sid:2000004; rev:1;)

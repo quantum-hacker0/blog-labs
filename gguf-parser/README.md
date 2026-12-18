@@ -50,6 +50,10 @@ python3 layout.py        # metadata/tensor-table layout
 python3 stats.py         # tensor type counts, byte totals, gaps/trailing bytes
 python3 blocks.py        # Q8_0/Q4_0 block decode + error stats
 python3 embeddings.py    # token-embedding neighbor sanity check
+
+# compare all Q4_0 / Q8_0 tensors against the f16 reference
+python3 quant_check.py models/SmolLM2-135M-Instruct-Q4_0.gguf --ref models/SmolLM2-135M-Instruct-f16.gguf --roles
+python3 quant_check.py models/SmolLM2-135M-Instruct-Q8_0.gguf --ref models/SmolLM2-135M-Instruct-f16.gguf
 ```
 
 `examples/` contains the captured `ggufdump.py` output for the `f16`, `Q8_0`, and `Q4_0` files.
@@ -61,6 +65,7 @@ python3 embeddings.py    # token-embedding neighbor sanity check
 | `ggufdump.py` | Extended reader (`parse()`, full type table, argparse) |
 | `ggufdump_short.py` | The 84-line reader shown in the post |
 | `blocks.py` | Hand-decodes Q8_0/Q4_0 blocks and compares to `f16` |
+| `quant_check.py` | Dequantizes all Q4_0/Q8_0 tensors and reports error vs `f16` |
 | `embeddings.py` | Cosine-similarity neighbor check on `token_embd.weight` |
 | `layout.py` | Header, metadata, and tensor-directory byte accounting |
 | `stats.py` | Per-type tensor counts and byte totals |

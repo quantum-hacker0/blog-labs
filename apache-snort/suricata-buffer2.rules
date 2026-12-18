@@ -1,0 +1,8 @@
+alert tcp any any -> any any (msg:"C1 files-dot http_uri"; flow:established,to_server; content:"/files/."; http_uri; sid:2400001; rev:1;)
+alert tcp any any -> any any (msg:"C2 files-dotdot http_uri"; flow:established,to_server; content:"/files/.."; http_uri; sid:2400002; rev:1;)
+alert tcp any any -> any any (msg:"C3 dotdot-slash http_uri"; flow:established,to_server; content:"../"; http_uri; sid:2400003; rev:1;)
+alert tcp any any -> any any (msg:"C4 slashdotdot http_uri"; flow:established,to_server; content:"/.."; http_uri; sid:2400004; rev:1;)
+alert tcp any any -> any any (msg:"C5 pct2e-http_uri"; flow:established,to_server; content:"%2e"; http_uri; nocase; sid:2400005; rev:1;)
+alert tcp any any -> any any (msg:"C6 files-slash http_uri"; flow:established,to_server; content:"/files/"; http_uri; sid:2400006; rev:1;)
+alert tcp any any -> any any (msg:"C7 etcpasswd http_uri"; flow:established,to_server; content:"/etc/passwd"; http_uri; sid:2400007; rev:1;)
+alert tcp any any -> any any (msg:"C8 files-dotdot-slash http_uri"; flow:established,to_server; content:"/files/../"; http_uri; sid:2400008; rev:1;)

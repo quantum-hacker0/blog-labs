@@ -1,0 +1,32 @@
+12/17-02:08:54.602165  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38882 -> 127.0.0.1:8081
+12/17-02:08:54.724141  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38898 -> 127.0.0.1:8081
+12/17-02:08:54.844393  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38900 -> 127.0.0.1:8081
+12/17-02:08:55.322086  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38912 -> 127.0.0.1:8081
+12/17-02:08:55.322086  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38912 -> 127.0.0.1:8081
+12/17-02:08:55.440403  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38920 -> 127.0.0.1:8081
+12/17-02:08:55.440403  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38920 -> 127.0.0.1:8081
+12/17-02:08:55.557946  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38922 -> 127.0.0.1:8081
+12/17-02:08:55.557946  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38922 -> 127.0.0.1:8081
+12/17-02:08:55.675457  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38934 -> 127.0.0.1:8081
+12/17-02:08:55.675457  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38934 -> 127.0.0.1:8081
+12/17-02:08:55.794369  [**] [1:1000004:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 traversal RCE attempt via cgi-bin [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38944 -> 127.0.0.1:8081
+12/17-02:08:55.794369  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38944 -> 127.0.0.1:8081
+12/17-02:08:55.794369  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38944 -> 127.0.0.1:8081
+12/17-02:08:55.916234  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58848 -> 127.0.0.1:8082
+12/17-02:08:56.031806  [**] [1:1000004:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 traversal RCE attempt via cgi-bin [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58862 -> 127.0.0.1:8082
+12/17-02:08:56.031806  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58862 -> 127.0.0.1:8082
+12/17-02:08:56.151469  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58872 -> 127.0.0.1:8082
+12/17-02:08:56.151469  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:58872 -> 127.0.0.1:8082
+12/17-02:08:56.270524  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38960 -> 127.0.0.1:8081
+12/17-02:08:56.389408  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38970 -> 127.0.0.1:8081
+12/17-02:08:56.506371  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38984 -> 127.0.0.1:8081
+12/17-02:08:56.624179  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:38998 -> 127.0.0.1:8081
+12/17-02:08:56.624179  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:38998 -> 127.0.0.1:8081
+12/17-02:08:56.741304  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:39012 -> 127.0.0.1:8081
+12/17-02:08:56.860817  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58882 -> 127.0.0.1:8082
+12/17-02:08:56.979239  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58884 -> 127.0.0.1:8082
+12/17-02:08:56.979239  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:58884 -> 127.0.0.1:8082
+12/17-02:08:57.097651  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58900 -> 127.0.0.1:8082
+12/17-02:08:57.215486  [**] [1:1000004:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 traversal RCE attempt via cgi-bin [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58910 -> 127.0.0.1:8082
+12/17-02:08:57.215486  [**] [1:1000003:1] CVE-2021-41773 / CVE-2021-42013 Apache 2.4.49-2.4.50 encoded traversal attempt [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:58910 -> 127.0.0.1:8082
+12/17-02:08:57.215486  [**] [1:1000002:1] CVE-2021-41773 traversal attempt (v1) [**] [Priority: 0] {TCP} 127.0.0.1:58910 -> 127.0.0.1:8082
