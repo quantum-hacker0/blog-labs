@@ -24,6 +24,7 @@ def load(fmt):
 def topk(emb, norms, i, k=10):
     v = emb[i]
     sims = (emb @ v) / (norms * (np.linalg.norm(v) + 1e-12))
+    sims[i] = -np.inf  # exclude the query row itself
     idx = np.argpartition(-sims, k)[:k]
     return idx[np.argsort(-sims[idx])]
 

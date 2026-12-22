@@ -5,8 +5,6 @@ import math
 import numpy as np
 from ggufdump import parse
 
-SUPPORTED = ("Q4_0", "Q4_1", "Q5_0", "Q5_1", "Q5_K", "Q6_K", "Q8_0")
-
 
 def read_bytes(path, tensor):
     with open(path, "rb") as f:
@@ -162,7 +160,10 @@ def compare(quant_path, ref_path):
             continue
         if t["type_name"] not in DECODERS:
             raise ValueError(f"unsupported quant type {t['type_name']} for {t['name']}")
-        ref = np.frombuffer(read_bytes(ref_path, refs[t["name"]]), dtype="<f2").astype(np.float32)
+        ref_t = refs[t["name"]]
+        if ref_t["type_name"] != "F16":
+            raise ValueError(f"reference tensor {t['name']} is {ref_t['type_name']}, expected F16")
+        ref = np.frombuffer(read_bytes(ref_path, ref_t), dtype="<f2").astype(np.float32)
         val = dequant(np.frombuffer(read_bytes(quant_path, t), dtype=np.uint8), t["type_name"])
         diff = ref - val
         n = ref.size
