@@ -1,0 +1,186 @@
+{
+ "repeat": 4000,
+ "packets": 1048000,
+ "requests": 100000,
+ "runs": 3,
+ "snort_logged": {
+  "label": "Snort 2.9.15.1, alert file (-A fast)",
+  "times": [
+   {
+    "wall": 2.036,
+    "user": 1.124,
+    "sys": 0.198,
+    "cpu": 1.322,
+    "alerts": 128000,
+    "log_bytes": 54073144
+   },
+   {
+    "wall": 2.034,
+    "user": 1.105,
+    "sys": 0.207,
+    "cpu": 1.312,
+    "alerts": 128000,
+    "log_bytes": 54073144
+   },
+   {
+    "wall": 2.034,
+    "user": 1.162,
+    "sys": 0.187,
+    "cpu": 1.349,
+    "alerts": 128000,
+    "log_bytes": 54073144
+   }
+  ],
+  "rss_kb": 38888
+ },
+ "snort_nooutput": {
+  "label": "Snort 2.9.15.1, no alert output (-N -A console)",
+  "times": [
+   {
+    "wall": 2.025,
+    "user": 1.085,
+    "sys": 0.052,
+    "cpu": 1.137,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 2.035,
+    "user": 1.086,
+    "sys": 0.064,
+    "cpu": 1.15,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 2.024,
+    "user": 1.092,
+    "sys": 0.047,
+    "cpu": 1.139,
+    "alerts": null,
+    "log_bytes": 0
+   }
+  ],
+  "rss_kb": 38876
+ },
+ "suricata_default_logged": {
+  "label": "Suricata 8.0.9 default (autofp, 12 workers), eve.json + fast.log",
+  "times": [
+   {
+    "wall": 2.685,
+    "user": 11.578,
+    "sys": 4.865,
+    "cpu": 16.443,
+    "alerts": 164307,
+    "log_bytes": 361000285
+   },
+   {
+    "wall": 2.758,
+    "user": 11.795,
+    "sys": 4.818,
+    "cpu": 16.613,
+    "alerts": 164320,
+    "log_bytes": 361136013
+   },
+   {
+    "wall": 2.713,
+    "user": 11.654,
+    "sys": 4.82,
+    "cpu": 16.474,
+    "alerts": 164293,
+    "log_bytes": 361044574
+   }
+  ],
+  "rss_kb": 948724
+ },
+ "suricata_default_nooutput": {
+  "label": "Suricata 8.0.9 default (autofp, 12 workers), no alert output",
+  "times": [
+   {
+    "wall": 1.538,
+    "user": 5.696,
+    "sys": 1.713,
+    "cpu": 7.409,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 1.857,
+    "user": 5.807,
+    "sys": 1.628,
+    "cpu": 7.435,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 1.673,
+    "user": 5.575,
+    "sys": 1.813,
+    "cpu": 7.388,
+    "alerts": null,
+    "log_bytes": 0
+   }
+  ],
+  "rss_kb": 913368
+ },
+ "suricata_single_logged": {
+  "label": "Suricata 8.0.9 --runmode single, eve.json + fast.log",
+  "times": [
+   {
+    "wall": 4.699,
+    "user": 8.804,
+    "sys": 1.004,
+    "cpu": 9.808,
+    "alerts": 172000,
+    "log_bytes": 376352283
+   },
+   {
+    "wall": 4.311,
+    "user": 8.103,
+    "sys": 0.95,
+    "cpu": 9.053,
+    "alerts": 172000,
+    "log_bytes": 376352229
+   },
+   {
+    "wall": 4.5,
+    "user": 8.482,
+    "sys": 0.991,
+    "cpu": 9.473,
+    "alerts": 172000,
+    "log_bytes": 376352322
+   }
+  ],
+  "rss_kb": 66048
+ },
+ "suricata_single_nooutput": {
+  "label": "Suricata 8.0.9 --runmode single, no alert output",
+  "times": [
+   {
+    "wall": 1.957,
+    "user": 3.599,
+    "sys": 0.291,
+    "cpu": 3.89,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 1.907,
+    "user": 3.533,
+    "sys": 0.262,
+    "cpu": 3.795,
+    "alerts": null,
+    "log_bytes": 0
+   },
+   {
+    "wall": 1.944,
+    "user": 3.592,
+    "sys": 0.274,
+    "cpu": 3.866,
+    "alerts": null,
+    "log_bytes": 0
+   }
+  ],
+  "rss_kb": 68048
+ }
+}

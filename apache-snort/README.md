@@ -1,8 +1,8 @@
 # apache-snort
 
-Lab files for [From CVE-2021-41773 to a Snort signature](https://ahmedmemon.io/posts/from-cve-2021-41773-to-snort-signature/), [Snort vs Suricata: one CVE-2021-41773 rule catches 17 of 17 in both](https://ahmedmemon.io/posts/snort-vs-suricata-cve-2021-41773/), and [A Snort rule checklist](https://ahmedmemon.io/posts/snort-rule-checklist/).
+Lab files for [From CVE-2021-41773 to a Snort signature](https://ahmedmemon.io/posts/from-cve-2021-41773-to-snort-signature/), [Snort vs Suricata 2026: one CVE-2021-41773 rule catches 17 of 17 in both](https://ahmedmemon.io/posts/snort-vs-suricata-cve-2021-41773/), and [A Snort rule checklist](https://ahmedmemon.io/posts/snort-rule-checklist/).
 
-The three-container httpd lab, the 25-request pcap, the Snort and Suricata configs and rules, and the scripts that build the alert matrices.
+The three-container httpd lab, the 25-request pcap, the Snort and Suricata configs and rules, the scripts that build the alert matrices, and the replay benchmark.
 
 ## Environment
 
@@ -39,7 +39,17 @@ python3 compare_engines.py > results/engine_matrix.md
 python3 analyze.py > results/matrix.md
 ```
 
-`requests.sh`, `analyze.py`, and `compare_engines.py` assume the working directory is this lab directory. `analyze.py` reads `results/request_log.txt` and `results/snort_probe.out` (override the directory with `RESULTS_DIR`; override the container name with `SNORT_CONTAINER`). `compare_engines.py` defaults to `results/request_log.txt`, `results/snort_final.out`, and `results/suricata/eve.json` (override with `--log`, `--snort`, `--suricata`).
+## Benchmark
+
+`bench.py` repeats the 25-request pcap (unique client ports per copy, timestamps shifted by one capture span) and times six configurations over the result: Snort 2.9.15.1 with `-A fast` alert file and with `-N -A console` (no output), Suricata 8.0.9 default autofp (12 workers) and `--runmode single`, each with default logging (eve.json + fast.log) and with both outputs disabled. Each configuration runs 3 times; wall and CPU time come from bash `time`, alert counts from the alert files, peak RSS from polling `/proc/<pid>/status` VmHWM, and output size from `du -sb` of the log directory. The generated pcap lives in a temporary directory and is copied to the containers as `/work/bench.pcap` and `/bench/bench.pcap`.
+
+```bash
+python3 bench.py --repeat 4000 --runs 3
+```
+
+The 4000× run is 1,048,000 packets and 100,000 HTTP requests. Median results are in `results/bench.md`; per-run wall/CPU and alert counts are in `results/bench.json`. Snort has a fixed delay of about 1.0 s in pcap mode (a single copy of the 25-request capture takes about 1.04 s wall), so its 2.0 s wall time over 4000× is mostly startup and drain, not matching. Suricata's default autofp mode emitted 164,307 alerts at 4000× against 172,000 in single mode; the engine reported `flow.wrk.flows_evicted_needs_work` and 96,224 HTTP flows parsed out of 100,000.
+
+`requests.sh`, `analyze.py`, `compare_engines.py`, and `bench.py` assume the working directory is this lab directory. `analyze.py` reads `results/request_log.txt` and `results/snort_probe.out` (override the directory with `RESULTS_DIR`; override the container name with `SNORT_CONTAINER`). `compare_engines.py` defaults to `results/request_log.txt`, `results/snort_final.out`, and `results/suricata/eve.json` (override with `--log`, `--snort`, `--suricata`).
 
 ## Rules and probe files
 
@@ -62,7 +72,8 @@ python3 analyze.py > results/matrix.md
 | `rules-singleline.rules`, `suricata.rules` | Runnable four-rule sets for Snort 2.9 and Suricata 8 |
 | `rules-final.rules`, `rules-probes.rules` | Wrapped rule formatting and probe rules from the first post |
 | `scripts/setup-containers.sh` | Creates and configures the three httpd containers |
-| `results/` | `matrix.md`, `engine_matrix.md`, `request_log.txt`, `snort_final.out`, `snort_probe.out`, `suricata/eve.json` |
+| `bench.py` | Repeats the pcap and benchmarks Snort 2.9 and Suricata 8 (wall, CPU, alerts, peak RSS, output size) |
+| `results/` | `matrix.md`, `engine_matrix.md`, `bench.md`, `bench.json`, `request_log.txt`, `snort_final.out`, `snort_probe.out`, `suricata/eve.json` |
 | `patches/` | `diff -u` of `server/request.c` and `server/util.c` between httpd 2.4.48, 2.4.49, 2.4.50, and 2.4.51 |
 
 The full extracted httpd source trees and tarballs (~228 MB) are not checked in; download the official tarballs for 2.4.48–2.4.51 if you want to redo the source diff from scratch.
