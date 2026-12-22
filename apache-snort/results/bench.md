@@ -1,6 +1,6 @@
 # Snort 2.9.15.1 vs Suricata 8.0.9 replay benchmark
 
-Pcap: 1048000 packets, 100000 HTTP requests (4000 copies of the 25-request CVE-2021-41773 capture, unique client ports per copy). 3 runs per configuration; median shown.
+Pcap: 1048000 packets, 100000 HTTP requests (4000 copies of the 25-request CVE-2021-41773 capture, new client ports per copy, wrapping after 2560 copies). 3 runs per configuration; median shown.
 
 | Configuration | Wall s | CPU s | Alerts | Peak RSS MiB | Alert output MB |
 | --- | ---: | ---: | ---: | ---: | ---: |

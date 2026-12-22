@@ -175,7 +175,7 @@ def main():
              "suricata_single_logged", "suricata_single_nooutput"]
     lines = ["# Snort 2.9.15.1 vs Suricata 8.0.9 replay benchmark", "",
              f"Pcap: {results['packets']} packets, {results['requests']} HTTP requests "
-             f"({args.repeat} copies of the 25-request CVE-2021-41773 capture, unique client ports per copy). "
+             f"({args.repeat} copies of the 25-request CVE-2021-41773 capture, new client ports per copy, wrapping after 2560 copies). "
              f"{args.runs} runs per configuration; median shown.", "",
              "| Configuration | Wall s | CPU s | Alerts | Peak RSS MiB | Alert output MB |",
              "| --- | ---: | ---: | ---: | ---: | ---: |"]
