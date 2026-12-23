@@ -30,9 +30,12 @@ run_cfg() {
 {
   echo "# mmap vs read sequential pass benchmark"
   echo "# kernel: $(uname -r)"
-  echo "# host: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1), $(nproc) logical CPUs"
+  echo "# host: $(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -1), $(nproc) logical CPUs, L3 $(lscpu | sed -n 's/^L3 cache:[[:space:]]*//p' | head -1)"
+  echo "# ram: $(awk '/MemTotal/ {printf "%.1f GiB", $2/1048576}' /proc/meminfo)"
+  echo "# toolchain: $(gcc --version | head -1); $(ldd --version | head -1)"
+  echo "# thp: $(cat /sys/kernel/mm/transparent_hugepage/enabled); shmem: $(cat /sys/kernel/mm/transparent_hugepage/shmem_enabled)"
   echo "# log: $(basename "$LOG") ($(stat -c %s "$LOG") bytes)"
-  echo "# runs: $RUNS timed runs after one warmup, pinned with taskset -c 2, page cache warm unless --drop"
+  echo "# runs: $RUNS timed runs after one warmup, pinned with taskset -c 2, page cache warm unless --drop; cold rows have no warmup; tmpfs is one run"
   echo
 
   warm
@@ -88,27 +91,4 @@ run_cfg() {
   done
 } > "$PERF"
 
-python3 - "$OUT" > results/mmap-read-summary.txt <<'PY'
-import re, statistics, sys
-rows = {}
-order = []
-cur = None
-for line in open(sys.argv[1]):
-    line = line.strip()
-    if line.startswith('== '):
-        cur = line[3:]
-        order.append(cur)
-        rows.setdefault(cur, [])
-    elif line.startswith('mode='):
-        d = dict(kv.split('=', 1) for kv in line.split())
-        rows.setdefault(cur, []).append(d)
-print("config | runs | median time s | median GiB/s | minflt")
-print("--- | ---: | ---: | ---: | ---:")
-for k in order:
-    rs = rows.get(k, [])
-    if not rs:
-        continue
-    print(f"{k} | {len(rs)} | {statistics.median(float(r['time'][:-1]) for r in rs):.4f} | "
-          f"{statistics.median(float(r['throughput'][:-5]) for r in rs):.2f} | "
-          f"{statistics.median(int(r['minflt']) for r in rs)}")
-PY
+python3 scripts/summarize-mmap-read.py "$OUT" > results/mmap-read-summary.txt

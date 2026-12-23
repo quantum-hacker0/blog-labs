@@ -1,8 +1,11 @@
 # mmap vs read sequential pass benchmark
 # kernel: 6.8.0-149-generic
-# host: 12th Gen Intel(R) Core(TM) i5-1235U, 12 logical CPUs
+# host: 12th Gen Intel(R) Core(TM) i5-1235U, 12 logical CPUs, L3 12 MiB (1 instance)
+# ram: 7.5 GiB
+# toolchain: gcc (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0; ldd (Ubuntu GLIBC 2.35-0ubuntu3.19) 2.35
+# thp: always [madvise] never; shmem: always within_size advise [never] deny force
 # log: access.log (1073741824 bytes)
-# runs: 5 timed runs after one warmup, pinned with taskset -c 2, page cache warm unless --drop
+# runs: 5 timed runs after one warmup, pinned with taskset -c 2, page cache warm unless --drop; cold rows have no warmup; tmpfs is one run
 
 == read buf=65536
 mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1566s throughput=6.39GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000

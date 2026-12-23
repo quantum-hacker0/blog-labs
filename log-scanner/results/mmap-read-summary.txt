@@ -20,3 +20,5 @@ cold mmap lazy | 5 | 0.3602 | 2.78 | 16386
 cold mmap MAP_POPULATE | 5 | 0.4054 | 2.47 | 16387
 tmpfs mmap MADV_HUGEPAGE | 1 | 0.1143 | 8.75 | 16386
 tmpfs mmap lazy | 1 | 0.1098 | 9.11 | 16386
+
+checksums: match across modes for 3 file sizes
