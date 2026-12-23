@@ -1,0 +1,11 @@
+environment: {"python": "3.10.19", "kernel": "6.8.0-149-generic", "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35", "cpu": "12th Gen Intel(R) Core(TM) i5-1235U", "mem_total_kb": 7848792, "swap_total_kb": 2097148, "swap_free_kb_before": 485676, "cgroup_mount": "/sys/fs/cgroup", "cgroup_self": "/user.slice/user-1000.slice/user@1000.service/app.slice/app-org.gnome.Terminal.slice/vte-spawn-67c1b542-66d0-454b-9f5b-f884b5bc1cfc.scope", "cgroup_backend": "systemd-run --user --scope", "chunk_mb": 4, "total_mb": 128, "reps": 5, "run_timeout_s": 15.0, "stall_threshold_ms": 5.0, "page_bytes": 4096, "swap_free_kb_after": 485676}
+
+== memory.high sweep (4 MiB chunks, 128 MiB total, 5 runs each) ==
+limit  total_ms  med_ms  p95_ms  max_ms  >5ms  high  pgscan  pgsteal  psi_some_us  peak_mb  swap_peak_mb
+32M       140.4    4.51    8.64   13.68    10   235   48158    27218        65623    32.25        105.91
+64M       111.3    4.25    5.67    9.31     6   181   22951    19001        41091    64.25         73.82
+96M        79.8    1.43    5.05    8.52     3   126   16640    10854        17808    96.25         42.14
+128M       55.9    1.39    4.43    7.75     1    31    4672     2600        19105   128.25         10.04
+max        44.7    1.37    1.77    2.24     0     0       0        0            0   136.64          0.00
+
+wrote results/results.json
