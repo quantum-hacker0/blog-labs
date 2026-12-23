@@ -1,0 +1,34 @@
+kernel: 6.8.0-149-generic
+cases: 16  fails: 0
+
+name                       context                                 ret kind changed    ok  note
+stack_8                    kprobe __x64_sys_getpid                   0    0       8  True  8-byte write to stack buffer
+heap_8                     kprobe __x64_sys_getpid                   0    0       8  True  8-byte write to heap buffer
+mmap_rw_16                 kprobe __x64_sys_getpid                   0    0      16  True  16-byte write to PROT_READ|PROT_WRITE page
+tracepoint_8               tracepoint sys_enter_getpid               0    4       8  True  8-byte write from a tracepoint program
+cross_page_4096            kprobe __x64_sys_getpid                   0    0    4096  True  4096-byte write starting 2048 bytes into a two-page mapping
+mmap_ro_8                  kprobe __x64_sys_getpid                 -14    0       0  True  8-byte write to a PROT_READ page
+unmapped_8                 kprobe __x64_sys_getpid                 -14    0       0  True  8-byte write to a page after munmap
+partial_page_16            kprobe __x64_sys_getpid                 -14    0       8  True  16-byte write at page_end-8; only first 8 bytes mapped
+null_8                     kprobe __x64_sys_getpid                 -14    0       0  True  8-byte write to NULL
+kernel_addr_8              kprobe __x64_sys_getpid                 -14    0       0  True  8-byte write to 0xffffffff81000000
+cow_child_8                kprobe __x64_sys_getpid (child)         -14    0       0  True  child write to inherited COW page; parent_changed=0
+cow_child_prewritten_8     kprobe __x64_sys_getpid (child)           0    0       8  True  child writes page once, then helper; parent_changed=0
+fixed_va_child_8           kprobe __x64_sys_getpid (child)           0    0       8  True  same VA mapped separately in child; parent_changed=0
+interrupt_8                kprobe tick_sched_handle (hardirq)       -1    1       0  True  kprobe tick_sched_handle in hardirq; seen=1
+kworker_8                  kprobe process_one_work (kworker)        -1    2       0  True  kprobe process_one_work in kworker; seen=1
+exiting_8                  kprobe do_task_dead (PF_EXITING)         -1    3       0  True  kprobe do_task_dead for pid 1010554; kind=3
+
+non-GPL load: ret=-22 errno=22 (Invalid argument)
+non-GPL verifier tail:
+  cannot call GPL-restricted function from non-GPL compatible program
+  processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+  -- END PROG LOAD LOG --
+  libbpf: prog 'handle_getpid': failed to load: -22
+  libbpf: failed to load object 'writeuser_mit_bpf'
+  libbpf: failed to load BPF skeleton 'writeuser_mit_bpf': -22
+
+dmesg warning:
+  [310991.111617] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!
+  [310991.111629] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!
+  [310991.111639] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!

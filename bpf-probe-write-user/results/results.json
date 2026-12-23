@@ -1,0 +1,23 @@
+{
+  "environment": {"uname": "6.8.0-149-generic", "payload": "WUSER_PATCHED", "big_byte": "A"},
+  "cases": [
+    {"name": "stack_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 8, "expect_ret": 0, "expect_changed": 8, "ok": true, "note": "8-byte write to stack buffer"},
+    {"name": "heap_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 8, "expect_ret": 0, "expect_changed": 8, "ok": true, "note": "8-byte write to heap buffer"},
+    {"name": "mmap_rw_16", "context": "kprobe __x64_sys_getpid", "mode": 2, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 16, "expect_ret": 0, "expect_changed": 16, "ok": true, "note": "16-byte write to PROT_READ|PROT_WRITE page"},
+    {"name": "tracepoint_8", "context": "tracepoint sys_enter_getpid", "mode": 5, "ret": 0, "kind": 4, "comm": "writeuser", "changed": 8, "expect_ret": 0, "expect_changed": 8, "ok": true, "note": "8-byte write from a tracepoint program"},
+    {"name": "cross_page_4096", "context": "kprobe __x64_sys_getpid", "mode": 4, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 4096, "expect_ret": 0, "expect_changed": 4096, "ok": true, "note": "4096-byte write starting 2048 bytes into a two-page mapping"},
+    {"name": "mmap_ro_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 0, "expect_ret": -14, "expect_changed": 0, "ok": true, "note": "8-byte write to a PROT_READ page"},
+    {"name": "unmapped_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 0, "expect_ret": -14, "expect_changed": 0, "ok": true, "note": "8-byte write to a page after munmap"},
+    {"name": "partial_page_16", "context": "kprobe __x64_sys_getpid", "mode": 2, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 8, "expect_ret": -14, "expect_changed": 8, "ok": true, "note": "16-byte write at page_end-8; only first 8 bytes mapped"},
+    {"name": "null_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 0, "expect_ret": -14, "expect_changed": 0, "ok": true, "note": "8-byte write to NULL"},
+    {"name": "kernel_addr_8", "context": "kprobe __x64_sys_getpid", "mode": 0, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 0, "expect_ret": -14, "expect_changed": 0, "ok": true, "note": "8-byte write to 0xffffffff81000000"},
+    {"name": "cow_child_8", "context": "kprobe __x64_sys_getpid (child)", "mode": 0, "ret": -14, "kind": 0, "comm": "writeuser", "changed": 0, "expect_ret": -14, "expect_changed": 0, "ok": true, "note": "child write to inherited COW page; parent_changed=0"},
+    {"name": "cow_child_prewritten_8", "context": "kprobe __x64_sys_getpid (child)", "mode": 0, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 8, "expect_ret": 0, "expect_changed": 8, "ok": true, "note": "child writes page once, then helper; parent_changed=0"},
+    {"name": "fixed_va_child_8", "context": "kprobe __x64_sys_getpid (child)", "mode": 0, "ret": 0, "kind": 0, "comm": "writeuser", "changed": 8, "expect_ret": 0, "expect_changed": 8, "ok": true, "note": "same VA mapped separately in child; parent_changed=0"},
+    {"name": "interrupt_8", "context": "kprobe tick_sched_handle (hardirq)", "mode": 10, "ret": -1, "kind": 1, "comm": "writeuser", "changed": 0, "expect_ret": -1, "expect_changed": 0, "ok": true, "note": "kprobe tick_sched_handle in hardirq; seen=1"},
+    {"name": "kworker_8", "context": "kprobe process_one_work (kworker)", "mode": 11, "ret": -1, "kind": 2, "comm": "kworker/11:0", "changed": 0, "expect_ret": -1, "expect_changed": 0, "ok": true, "note": "kprobe process_one_work in kworker; seen=1"},
+    {"name": "exiting_8", "context": "kprobe do_task_dead (PF_EXITING)", "mode": 12, "ret": -1, "kind": 3, "comm": "writeuser", "changed": 0, "expect_ret": -1, "expect_changed": 0, "ok": true, "note": "kprobe do_task_dead for pid 1010554; kind=3"}
+  ],
+  "nongpl": {"load_ret": -22, "errno": 22, "errno_name": "Invalid argument", "log_tail": "    ; R3_w=8\n7: (85) call bpf_probe_write_user#36\ncannot call GPL-restricted function from non-GPL compatible program\nprocessed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n-- END PROG LOAD LOG --\nlibbpf: prog 'handle_getpid': failed to load: -22\nlibbpf: failed to load object 'writeuser_mit_bpf'\nlibbpf: failed to load BPF skeleton 'writeuser_mit_bpf': -22\n"},
+  "fails": 0
+}

@@ -1,0 +1,144 @@
+libbpf: loading object 'writeuser_bpf' from buffer
+libbpf: elf: section(3) kprobe/__x64_sys_getpid, size 568, link 0, flags 6, type=1
+libbpf: sec 'kprobe/__x64_sys_getpid': found program 'handle_getpid' at insn offset 0 (0 bytes), code size 71 insns (568 bytes)
+libbpf: elf: section(4) .relkprobe/__x64_sys_getpid, size 112, link 36, flags 40, type=9
+libbpf: elf: section(5) tracepoint/syscalls/sys_enter_getpid, size 568, link 0, flags 6, type=1
+libbpf: sec 'tracepoint/syscalls/sys_enter_getpid': found program 'handle_tp' at insn offset 0 (0 bytes), code size 71 insns (568 bytes)
+libbpf: elf: section(6) .reltracepoint/syscalls/sys_enter_getpid, size 112, link 36, flags 40, type=9
+libbpf: elf: section(7) kprobe/tick_sched_handle, size 568, link 0, flags 6, type=1
+libbpf: sec 'kprobe/tick_sched_handle': found program 'handle_tick' at insn offset 0 (0 bytes), code size 71 insns (568 bytes)
+libbpf: elf: section(8) .relkprobe/tick_sched_handle, size 112, link 36, flags 40, type=9
+libbpf: elf: section(9) kprobe/process_one_work, size 488, link 0, flags 6, type=1
+libbpf: sec 'kprobe/process_one_work': found program 'handle_work' at insn offset 0 (0 bytes), code size 61 insns (488 bytes)
+libbpf: elf: section(10) .relkprobe/process_one_work, size 112, link 36, flags 40, type=9
+libbpf: elf: section(11) kprobe/do_task_dead, size 568, link 0, flags 6, type=1
+libbpf: sec 'kprobe/do_task_dead': found program 'handle_exit' at insn offset 0 (0 bytes), code size 71 insns (568 bytes)
+libbpf: elf: section(12) .relkprobe/do_task_dead, size 112, link 36, flags 40, type=9
+libbpf: elf: section(13) .maps, size 64, link 0, flags 3, type=1
+libbpf: elf: section(14) license, size 4, link 0, flags 3, type=1
+libbpf: license of writeuser_bpf is GPL
+libbpf: elf: section(15) .rodata, size 4160, link 0, flags 2, type=1
+libbpf: elf: section(26) .BTF, size 3575, link 0, flags 0, type=1
+libbpf: elf: section(28) .BTF.ext, size 2784, link 0, flags 0, type=1
+libbpf: elf: section(36) .symtab, size 1704, link 1, flags 0, type=2
+libbpf: looking for externs among 71 symbols...
+libbpf: collected 0 externs total
+libbpf: map 'cfg': at sec_idx 13, offset 0.
+libbpf: map 'cfg': found type = 2.
+libbpf: map 'cfg': found key [8], sz = 4.
+libbpf: map 'cfg': found value [11], sz = 24.
+libbpf: map 'cfg': found max_entries = 1.
+libbpf: map 'result': at sec_idx 13, offset 32.
+libbpf: map 'result': found type = 2.
+libbpf: map 'result': found key [8], sz = 4.
+libbpf: map 'result': found value [16], sz = 40.
+libbpf: map 'result': found max_entries = 1.
+libbpf: map 'writeuse.rodata' (global data): at sec_idx 15, offset 0, flags 80.
+libbpf: map 2 is "writeuse.rodata"
+libbpf: sec '.relkprobe/__x64_sys_getpid': collecting relocation for section(3) 'kprobe/__x64_sys_getpid'
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #0: insn #4 against 'cfg'
+libbpf: prog 'handle_getpid': found map 0 (cfg, sec 13, off 0) for insn #4
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #1: insn #25 against 'result'
+libbpf: prog 'handle_getpid': found map 1 (result, sec 13, off 32) for insn #25
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #2: insn #37 against '.rodata'
+libbpf: prog 'handle_getpid': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 37
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #3: insn #44 against '.rodata'
+libbpf: prog 'handle_getpid': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 44
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #4: insn #48 against '.rodata'
+libbpf: prog 'handle_getpid': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 48
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #5: insn #52 against '.rodata'
+libbpf: prog 'handle_getpid': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 52
+libbpf: sec '.relkprobe/__x64_sys_getpid': relo #6: insn #56 against '.rodata'
+libbpf: prog 'handle_getpid': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 56
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': collecting relocation for section(5) 'tracepoint/syscalls/sys_enter_getpid'
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #0: insn #4 against 'cfg'
+libbpf: prog 'handle_tp': found map 0 (cfg, sec 13, off 0) for insn #4
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #1: insn #25 against 'result'
+libbpf: prog 'handle_tp': found map 1 (result, sec 13, off 32) for insn #25
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #2: insn #37 against '.rodata'
+libbpf: prog 'handle_tp': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 37
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #3: insn #44 against '.rodata'
+libbpf: prog 'handle_tp': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 44
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #4: insn #48 against '.rodata'
+libbpf: prog 'handle_tp': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 48
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #5: insn #52 against '.rodata'
+libbpf: prog 'handle_tp': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 52
+libbpf: sec '.reltracepoint/syscalls/sys_enter_getpid': relo #6: insn #56 against '.rodata'
+libbpf: prog 'handle_tp': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 56
+libbpf: sec '.relkprobe/tick_sched_handle': collecting relocation for section(7) 'kprobe/tick_sched_handle'
+libbpf: sec '.relkprobe/tick_sched_handle': relo #0: insn #4 against 'cfg'
+libbpf: prog 'handle_tick': found map 0 (cfg, sec 13, off 0) for insn #4
+libbpf: sec '.relkprobe/tick_sched_handle': relo #1: insn #25 against 'result'
+libbpf: prog 'handle_tick': found map 1 (result, sec 13, off 32) for insn #25
+libbpf: sec '.relkprobe/tick_sched_handle': relo #2: insn #37 against '.rodata'
+libbpf: prog 'handle_tick': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 37
+libbpf: sec '.relkprobe/tick_sched_handle': relo #3: insn #44 against '.rodata'
+libbpf: prog 'handle_tick': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 44
+libbpf: sec '.relkprobe/tick_sched_handle': relo #4: insn #48 against '.rodata'
+libbpf: prog 'handle_tick': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 48
+libbpf: sec '.relkprobe/tick_sched_handle': relo #5: insn #52 against '.rodata'
+libbpf: prog 'handle_tick': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 52
+libbpf: sec '.relkprobe/tick_sched_handle': relo #6: insn #56 against '.rodata'
+libbpf: prog 'handle_tick': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 56
+libbpf: sec '.relkprobe/process_one_work': collecting relocation for section(9) 'kprobe/process_one_work'
+libbpf: sec '.relkprobe/process_one_work': relo #0: insn #4 against 'cfg'
+libbpf: prog 'handle_work': found map 0 (cfg, sec 13, off 0) for insn #4
+libbpf: sec '.relkprobe/process_one_work': relo #1: insn #15 against 'result'
+libbpf: prog 'handle_work': found map 1 (result, sec 13, off 32) for insn #15
+libbpf: sec '.relkprobe/process_one_work': relo #2: insn #27 against '.rodata'
+libbpf: prog 'handle_work': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 27
+libbpf: sec '.relkprobe/process_one_work': relo #3: insn #34 against '.rodata'
+libbpf: prog 'handle_work': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 34
+libbpf: sec '.relkprobe/process_one_work': relo #4: insn #38 against '.rodata'
+libbpf: prog 'handle_work': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 38
+libbpf: sec '.relkprobe/process_one_work': relo #5: insn #42 against '.rodata'
+libbpf: prog 'handle_work': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 42
+libbpf: sec '.relkprobe/process_one_work': relo #6: insn #46 against '.rodata'
+libbpf: prog 'handle_work': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 46
+libbpf: sec '.relkprobe/do_task_dead': collecting relocation for section(11) 'kprobe/do_task_dead'
+libbpf: sec '.relkprobe/do_task_dead': relo #0: insn #4 against 'cfg'
+libbpf: prog 'handle_exit': found map 0 (cfg, sec 13, off 0) for insn #4
+libbpf: sec '.relkprobe/do_task_dead': relo #1: insn #25 against 'result'
+libbpf: prog 'handle_exit': found map 1 (result, sec 13, off 32) for insn #25
+libbpf: sec '.relkprobe/do_task_dead': relo #2: insn #37 against '.rodata'
+libbpf: prog 'handle_exit': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 37
+libbpf: sec '.relkprobe/do_task_dead': relo #3: insn #44 against '.rodata'
+libbpf: prog 'handle_exit': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 44
+libbpf: sec '.relkprobe/do_task_dead': relo #4: insn #48 against '.rodata'
+libbpf: prog 'handle_exit': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 48
+libbpf: sec '.relkprobe/do_task_dead': relo #5: insn #52 against '.rodata'
+libbpf: prog 'handle_exit': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 52
+libbpf: sec '.relkprobe/do_task_dead': relo #6: insn #56 against '.rodata'
+libbpf: prog 'handle_exit': found data map 2 (writeuse.rodata, sec 15, off 0) for insn 56
+libbpf: map 'cfg': created successfully, fd=4
+libbpf: map 'result': created successfully, fd=5
+libbpf: map 'writeuse.rodata': created successfully, fd=6
+libbpf: loading object 'writeuser_mit_bpf' from buffer
+libbpf: elf: section(3) kprobe/__x64_sys_getpid, size 80, link 0, flags 6, type=1
+libbpf: sec 'kprobe/__x64_sys_getpid': found program 'handle_getpid' at insn offset 0 (0 bytes), code size 10 insns (80 bytes)
+libbpf: elf: section(4) license, size 4, link 0, flags 3, type=1
+libbpf: license of writeuser_mit_bpf is MIT
+libbpf: elf: section(13) .BTF, size 1301, link 0, flags 0, type=1
+libbpf: elf: section(15) .BTF.ext, size 128, link 0, flags 0, type=1
+libbpf: elf: section(23) .symtab, size 288, link 1, flags 0, type=2
+libbpf: looking for externs among 12 symbols...
+libbpf: collected 0 externs total
+libbpf: prog 'handle_getpid': BPF program load failed: Invalid argument
+libbpf: prog 'handle_getpid': -- BEGIN PROG LOAD LOG --
+0: R1=ctx() R10=fp0
+; int handle_getpid(struct pt_regs *ctx)
+0: (18) r1 = 0x44454843544150         ; R1_w=0x44454843544150
+; char src[8] = "PATCHED";
+2: (7b) *(u64 *)(r10 -8) = r1         ; R1_w=0x44454843544150 R10=fp0 fp-8_w=0x44454843544150
+3: (bf) r2 = r10                      ; R2_w=fp0 R10=fp0
+4: (07) r2 += -8                      ; R2_w=fp-8
+; bpf_probe_write_user((void *)0x10000, src, 8);
+5: (b7) r1 = 65536                    ; R1_w=0x10000
+6: (b7) r3 = 8                        ; R3_w=8
+7: (85) call bpf_probe_write_user#36
+cannot call GPL-restricted function from non-GPL compatible program
+processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+-- END PROG LOAD LOG --
+libbpf: prog 'handle_getpid': failed to load: -22
+libbpf: failed to load object 'writeuser_mit_bpf'
+libbpf: failed to load BPF skeleton 'writeuser_mit_bpf': -22

@@ -1,0 +1,3 @@
+[310991.111617] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!
+[310991.111629] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!
+[310991.111639] writeuser[1010550] is installing a program with bpf_probe_write_user helper that may corrupt user memory!
