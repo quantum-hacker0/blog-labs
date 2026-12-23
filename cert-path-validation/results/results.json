@@ -1,0 +1,602 @@
+{
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "x86_64",
+    "cryptography": "51.0.1",
+    "openssl": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+    "verify_time": "2026-12-23T00:00:00+00:00",
+    "host": "leaf.example.test",
+    "signature": "ECDSA P-256 / SHA-256"
+  },
+  "depth_benchmark": [
+    {
+      "depth": 0,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 78.2,
+        "mean": 89.1,
+        "p95": 158.7,
+        "min": 73.9
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 1,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 154.9,
+        "mean": 188.1,
+        "p95": 290.7,
+        "min": 152.0
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 2,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 232.8,
+        "mean": 234.4,
+        "p95": 245.4,
+        "min": 230.8
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 3,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 312.5,
+        "mean": 317.1,
+        "p95": 346.1,
+        "min": 309.2
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 4,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 392.9,
+        "mean": 395.0,
+        "p95": 408.4,
+        "min": 390.1
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 6,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 554.7,
+        "mean": 557.8,
+        "p95": 571.1,
+        "min": 551.3
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 8,
+      "max_chain_depth": "default",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 717.8,
+        "mean": 720.6,
+        "p95": 735.8,
+        "min": 713.5
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 16,
+      "max_chain_depth": 64,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 1415.3,
+        "mean": 1434.9,
+        "p95": 1551.3,
+        "min": 1387.9
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 32,
+      "max_chain_depth": 64,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 2800.0,
+        "mean": 2808.6,
+        "p95": 2853.0,
+        "min": 2787.7
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "depth": 64,
+      "max_chain_depth": 64,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 5921.4,
+        "mean": 5957.7,
+        "p95": 6130.6,
+        "min": 5903.8
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    }
+  ],
+  "openssl_depth_limit": [
+    {
+      "depth": 0,
+      "openssl_ok": true,
+      "openssl_errors": [],
+      "wall_ms": {
+        "median": 6.0,
+        "mean": 5.7,
+        "p95": 6.8,
+        "min": 3.6
+      }
+    },
+    {
+      "depth": 1,
+      "openssl_ok": true,
+      "openssl_errors": [],
+      "wall_ms": {
+        "median": 7.5,
+        "mean": 7.6,
+        "p95": 8.7,
+        "min": 6.8
+      }
+    },
+    {
+      "depth": 8,
+      "openssl_ok": true,
+      "openssl_errors": [],
+      "wall_ms": {
+        "median": 9.7,
+        "mean": 9.7,
+        "p95": 11.2,
+        "min": 6.3
+      }
+    },
+    {
+      "depth": 64,
+      "openssl_ok": true,
+      "openssl_errors": [],
+      "wall_ms": {
+        "median": 20.5,
+        "mean": 22.4,
+        "p95": 25.1,
+        "min": 19.9
+      }
+    },
+    {
+      "depth": 100,
+      "openssl_ok": true,
+      "openssl_errors": [],
+      "wall_ms": {
+        "median": 31.6,
+        "mean": 33.1,
+        "p95": 38.5,
+        "min": 29.3
+      }
+    },
+    {
+      "depth": 101,
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 22 at 101 depth lookup: certificate chain too long"
+      ],
+      "wall_ms": {
+        "median": 30.2,
+        "mean": 30.2,
+        "p95": 30.2,
+        "min": 30.2
+      }
+    }
+  ],
+  "ambiguous_paths": [
+    {
+      "aki": "signer",
+      "candidates": 1,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 153.5,
+        "mean": 155.5,
+        "p95": 167.4,
+        "min": 152.0
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "signer",
+      "candidates": 2,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 155.2,
+        "mean": 164.7,
+        "p95": 173.9,
+        "min": 153.9
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "signer",
+      "candidates": 4,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 156.8,
+        "mean": 157.2,
+        "p95": 159.3,
+        "min": 155.6
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "signer",
+      "candidates": 8,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 160.6,
+        "mean": 168.3,
+        "p95": 164.4,
+        "min": 159.3
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "signer",
+      "candidates": 16,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 168.4,
+        "mean": 171.2,
+        "p95": 190.3,
+        "min": 166.4
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "signer",
+      "candidates": 32,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 183.3,
+        "mean": 185.6,
+        "p95": 195.5,
+        "min": 181.9
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "decoy",
+      "candidates": 1,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 153.1,
+        "mean": 154.0,
+        "p95": 160.0,
+        "min": 151.8
+      },
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "aki": "decoy",
+      "candidates": 2,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 233.2,
+        "mean": 236.3,
+        "p95": 249.7,
+        "min": 230.9
+      },
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    },
+    {
+      "aki": "decoy",
+      "candidates": 4,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 391.8,
+        "mean": 395.4,
+        "p95": 409.6,
+        "min": 388.0
+      },
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    },
+    {
+      "aki": "decoy",
+      "candidates": 8,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 709.2,
+        "mean": 710.7,
+        "p95": 720.6,
+        "min": 705.9
+      },
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    },
+    {
+      "aki": "decoy",
+      "candidates": 16,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 1347.7,
+        "mean": 1354.8,
+        "p95": 1393.1,
+        "min": 1338.5
+      },
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    },
+    {
+      "aki": "decoy",
+      "candidates": 32,
+      "crypto_ok": true,
+      "crypto_error": null,
+      "crypto_us": {
+        "median": 2636.4,
+        "mean": 2652.6,
+        "p95": 2741.2,
+        "min": 2604.1
+      },
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    }
+  ],
+  "failure_matrix": [
+    {
+      "variant": "valid",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "expired_leaf",
+      "crypto_ok": false,
+      "crypto_error": "cert is not valid at validation time",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 10 at 0 depth lookup: certificate has expired"
+      ]
+    },
+    {
+      "variant": "not_yet_valid_leaf",
+      "crypto_ok": false,
+      "crypto_error": "cert is not valid at validation time",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 9 at 0 depth lookup: certificate is not yet valid"
+      ]
+    },
+    {
+      "variant": "expired_intermediate",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: cert is not valid at validation time",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 10 at 1 depth lookup: certificate has expired"
+      ]
+    },
+    {
+      "variant": "intermediate_ca_false",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: basicConstraints.cA must be asserted in a CA certificate",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 79 at 1 depth lookup: invalid CA certificate",
+        "error 26 at 1 depth lookup: unsupported certificate purpose"
+      ]
+    },
+    {
+      "variant": "intermediate_no_basic_constraints",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: invalid extension: basicConstraints (2.5.29.19): missing required extension: CA certificate has no basicConstraints",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 79 at 1 depth lookup: invalid CA certificate"
+      ]
+    },
+    {
+      "variant": "pathlen_zero_with_second_intermediate",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: path length constraint violated",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 25 at 2 depth lookup: path length constraint exceeded"
+      ]
+    },
+    {
+      "variant": "intermediate_no_keycertsign",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: keyUsage.keyCertSign must be asserted in a CA certificate",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 79 at 1 depth lookup: invalid CA certificate",
+        "error 26 at 1 depth lookup: unsupported certificate purpose",
+        "error 32 at 1 depth lookup: key usage does not include certificate signing"
+      ]
+    },
+    {
+      "variant": "leaf_no_eku",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "leaf_client_auth_only",
+      "crypto_ok": false,
+      "crypto_error": "required EKU not found",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 26 at 0 depth lookup: unsupported certificate purpose"
+      ]
+    },
+    {
+      "variant": "leaf_san_mismatch",
+      "crypto_ok": false,
+      "crypto_error": "leaf certificate has no matching subjectAltName for leaf.example.test",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ]
+    },
+    {
+      "variant": "name_constraint_excluded",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: excluded name constraint matched SAN",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 48 at 0 depth lookup: excluded subtree violation"
+      ]
+    },
+    {
+      "variant": "name_constraint_permitted_hit",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "name_constraint_permitted_miss",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: no permitted name constraints matched SAN",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 47 at 0 depth lookup: permitted subtree violation"
+      ]
+    },
+    {
+      "variant": "name_constraint_permitted_leading_dot",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: malformed DNS name constraint: .example.test",
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "unknown_critical_leaf",
+      "crypto_ok": false,
+      "crypto_error": "invalid extension: 1.2.3.4.5.6.7: certificate contains unaccounted-for critical extensions",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 34 at 0 depth lookup: unhandled critical extension"
+      ]
+    },
+    {
+      "variant": "unknown_critical_intermediate",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: invalid extension: 1.2.3.4.5.6.7: certificate contains unaccounted-for critical extensions",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 34 at 1 depth lookup: unhandled critical extension"
+      ]
+    },
+    {
+      "variant": "leaf_signature_wrong_key",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: signature does not match",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 7 at 0 depth lookup: certificate signature failure"
+      ]
+    },
+    {
+      "variant": "unknown_issuer_name",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: all candidates exhausted with no interior errors",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ]
+    },
+    {
+      "variant": "expired_root",
+      "crypto_ok": false,
+      "crypto_error": "candidates exhausted: cert is not valid at validation time",
+      "openssl_ok": false,
+      "openssl_errors": [
+        "error 20 at 1 depth lookup: unable to get local issuer certificate"
+      ]
+    },
+    {
+      "variant": "leaf_no_aki",
+      "crypto_ok": false,
+      "crypto_error": "invalid extension: authorityKeyIdentifier (2.5.29.35): Certificate is missing required extension",
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "intermediate_no_ski",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "openssl_ok": true,
+      "openssl_errors": []
+    },
+    {
+      "variant": "leaf_no_digital_signature",
+      "crypto_ok": true,
+      "crypto_error": null,
+      "openssl_ok": true,
+      "openssl_errors": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+environment: {"python": "3.10.19", "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35", "cpu": "x86_64", "cryptography": "51.0.1", "openssl": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)", "verify_time": "2026-12-23T00:00:00+00:00", "host": "leaf.example.test", "signature": "ECDSA P-256 / SHA-256"}
+
+== depth (cryptography ServerVerifier, us) ==
+depth= 0 max=default crypto=OK med=74.8 p95=78.0 openssl=OK
+depth= 1 max=default crypto=OK med=154.0 p95=327.4 openssl=OK
+depth= 2 max=default crypto=OK med=233.7 p95=319.2 openssl=OK
+depth= 3 max=default crypto=OK med=313.7 p95=338.0 openssl=OK
+depth= 4 max=default crypto=OK med=397.8 p95=836.5 openssl=OK
+depth= 6 max=default crypto=OK med=555.9 p95=591.4 openssl=OK
+depth= 8 max=default crypto=OK med=719.4 p95=747.6 openssl=OK
+depth=16 max=64      crypto=OK med=1396.6 p95=1434.1 openssl=OK
+depth=32 max=64      crypto=OK med=2829.2 p95=2909.0 openssl=OK
+depth=64 max=64      crypto=OK med=5944.8 p95=6163.7 openssl=OK
+
+== openssl depth limit ==
+depth=  0 openssl=OK wall_ms=6.0 errors=[]
+depth=  1 openssl=OK wall_ms=6.2 errors=[]
+depth=  8 openssl=OK wall_ms=10.0 errors=[]
+depth= 64 openssl=OK wall_ms=20.2 errors=[]
+depth=100 openssl=OK wall_ms=32.6 errors=[]
+depth=101 openssl=ERR wall_ms=23.1 errors=['error 22 at 101 depth lookup: certificate chain too long']
+
+== ambiguous intermediates (us) ==
+aki=signer k= 1 crypto=OK med=154.2 openssl=OK []
+aki=signer k= 2 crypto=OK med=155.2 openssl=OK []
+aki=signer k= 4 crypto=OK med=157.5 openssl=OK []
+aki=signer k= 8 crypto=OK med=160.6 openssl=OK []
+aki=signer k=16 crypto=OK med=169.1 openssl=OK []
+aki=signer k=32 crypto=OK med=183.6 openssl=OK []
+aki=decoy  k= 1 crypto=OK med=153.3 openssl=OK []
+aki=decoy  k= 2 crypto=OK med=233.8 openssl=ERR ['error 7 at 0 depth lookup: certificate signature failure']
+aki=decoy  k= 4 crypto=OK med=392.2 openssl=ERR ['error 7 at 0 depth lookup: certificate signature failure']
+aki=decoy  k= 8 crypto=OK med=709.6 openssl=ERR ['error 7 at 0 depth lookup: certificate signature failure']
+aki=decoy  k=16 crypto=OK med=1349.0 openssl=ERR ['error 7 at 0 depth lookup: certificate signature failure']
+aki=decoy  k=32 crypto=OK med=2640.2 openssl=ERR ['error 7 at 0 depth lookup: certificate signature failure']
+
+== failure matrix ==
+valid                                      crypto=OK
+                                           openssl=OK
+expired_leaf                               crypto=cert is not valid at validation time
+                                           openssl=error 10 at 0 depth lookup: certificate has expired
+not_yet_valid_leaf                         crypto=cert is not valid at validation time
+                                           openssl=error 9 at 0 depth lookup: certificate is not yet valid
+expired_intermediate                       crypto=candidates exhausted: cert is not valid at validation time
+                                           openssl=error 10 at 1 depth lookup: certificate has expired
+intermediate_ca_false                      crypto=candidates exhausted: basicConstraints.cA must be asserted in a CA certificate
+                                           openssl=error 79 at 1 depth lookup: invalid CA certificate; error 26 at 1 depth lookup: unsupported certificate purpose
+intermediate_no_basic_constraints          crypto=candidates exhausted: invalid extension: basicConstraints (2.5.29.19): missing required extension: CA certificate has no basicConstraints
+                                           openssl=error 79 at 1 depth lookup: invalid CA certificate
+pathlen_zero_with_second_intermediate      crypto=candidates exhausted: path length constraint violated
+                                           openssl=error 25 at 2 depth lookup: path length constraint exceeded
+intermediate_no_keycertsign                crypto=candidates exhausted: keyUsage.keyCertSign must be asserted in a CA certificate
+                                           openssl=error 79 at 1 depth lookup: invalid CA certificate; error 26 at 1 depth lookup: unsupported certificate purpose; error 32 at 1 depth lookup: key usage does not include certificate signing
+leaf_no_eku                                crypto=OK
+                                           openssl=OK
+leaf_client_auth_only                      crypto=required EKU not found
+                                           openssl=error 26 at 0 depth lookup: unsupported certificate purpose
+leaf_san_mismatch                          crypto=leaf certificate has no matching subjectAltName for leaf.example.test
+                                           openssl=error 62 at 0 depth lookup: hostname mismatch
+name_constraint_excluded                   crypto=candidates exhausted: excluded name constraint matched SAN
+                                           openssl=error 48 at 0 depth lookup: excluded subtree violation
+name_constraint_permitted_hit              crypto=OK
+                                           openssl=OK
+name_constraint_permitted_miss             crypto=candidates exhausted: no permitted name constraints matched SAN
+                                           openssl=error 47 at 0 depth lookup: permitted subtree violation
+name_constraint_permitted_leading_dot      crypto=candidates exhausted: malformed DNS name constraint: .example.test
+                                           openssl=OK
+unknown_critical_leaf                      crypto=invalid extension: 1.2.3.4.5.6.7: certificate contains unaccounted-for critical extensions
+                                           openssl=error 34 at 0 depth lookup: unhandled critical extension
+unknown_critical_intermediate              crypto=candidates exhausted: invalid extension: 1.2.3.4.5.6.7: certificate contains unaccounted-for critical extensions
+                                           openssl=error 34 at 1 depth lookup: unhandled critical extension
+leaf_signature_wrong_key                   crypto=candidates exhausted: signature does not match
+                                           openssl=error 7 at 0 depth lookup: certificate signature failure
+unknown_issuer_name                        crypto=candidates exhausted: all candidates exhausted with no interior errors
+                                           openssl=error 20 at 0 depth lookup: unable to get local issuer certificate
+expired_root                               crypto=candidates exhausted: cert is not valid at validation time
+                                           openssl=error 20 at 1 depth lookup: unable to get local issuer certificate
+leaf_no_aki                                crypto=invalid extension: authorityKeyIdentifier (2.5.29.35): Certificate is missing required extension
+                                           openssl=OK
+intermediate_no_ski                        crypto=OK
+                                           openssl=OK
+leaf_no_digital_signature                  crypto=OK
+                                           openssl=OK
+
+wrote results/results.json
