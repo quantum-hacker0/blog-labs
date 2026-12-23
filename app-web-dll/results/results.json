@@ -1,0 +1,2058 @@
+{
+  "variants": {
+    "batch": {
+      "config": "compilation debug=\"false\" batch=\"true\" targetFramework=\"4.8\"",
+      "app_web_dll_count": 3,
+      "app_web_total_bytes": 24576,
+      "app_code_dll_count": 1,
+      "app_code_bytes": 3584,
+      "pdb_count": 0,
+      "pdb_total_bytes": 0,
+      "generated_cs_count": 0,
+      "generated_cs_bytes": 0,
+      "mapping_count": 8,
+      "page_mapping_count": 7,
+      "multi_path_assemblies": {
+        "App_Web_qgrxw0mk": [
+          "/appweb-batch/About.aspx",
+          "/appweb-batch/Contact.aspx",
+          "/appweb-batch/Default.aspx",
+          "/appweb-batch/Products.aspx",
+          "/appweb-batch/Support.aspx"
+        ]
+      },
+      "compiled_mappings": [
+        {
+          "file": "App_Code.compiled",
+          "virtual_path": "/appweb-batch/App_Code/",
+          "assembly": "App_Code.bgkfe7sz",
+          "type": null,
+          "flags": "140000",
+          "filedeps": []
+        },
+        {
+          "file": "about.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/About.aspx",
+          "assembly": "App_Web_qgrxw0mk",
+          "type": "ASP.about_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/About.aspx",
+            "/appweb-batch/About.aspx.cs",
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs",
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "banner.ascx.cc671b29.compiled",
+          "virtual_path": "/appweb-batch/Controls/Banner.ascx",
+          "assembly": "App_Web_mzetuyyx",
+          "type": "ASP.controls_banner_ascx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs"
+          ]
+        },
+        {
+          "file": "contact.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/Contact.aspx",
+          "assembly": "App_Web_qgrxw0mk",
+          "type": "ASP.contact_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Contact.aspx",
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs",
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "default.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/Default.aspx",
+          "assembly": "App_Web_qgrxw0mk",
+          "type": "ASP.default_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs",
+            "/appweb-batch/Default.aspx",
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "products.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/Products.aspx",
+          "assembly": "App_Web_qgrxw0mk",
+          "type": "ASP.products_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs",
+            "/appweb-batch/Products.aspx",
+            "/appweb-batch/Products.aspx.cs",
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "site.master.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/Site.master",
+          "assembly": "App_Web_vv4vcy1c",
+          "type": "ASP.site_master",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "support.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-batch/Support.aspx",
+          "assembly": "App_Web_qgrxw0mk",
+          "type": "ASP.support_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-batch/Controls/Banner.ascx",
+            "/appweb-batch/Controls/Banner.ascx.cs",
+            "/appweb-batch/Site.master",
+            "/appweb-batch/Site.master.cs",
+            "/appweb-batch/Support.aspx"
+          ]
+        }
+      ],
+      "assemblies": [
+        {
+          "file": "App_Code.bgkfe7sz.dll",
+          "directory": "batch",
+          "bytes": 3584,
+          "sha256": "7821cb4c9804a5e90f51ad983505a17e85d7a41d8e187fa4bdb830d0dd59f9ac",
+          "assembly": {
+            "name": "App_Code.bgkfe7sz",
+            "version": "0.0.0.0",
+            "mvid": "d0331074-d587-4938-949a-c53e42ecea7b"
+          },
+          "pe_timestamp": "2026-12-23T06:32:06Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 1,
+          "method_count": 2,
+          "field_count": 0,
+          "types": [
+            {
+              "name": "Format",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": true
+            }
+          ],
+          "references": [
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_mzetuyyx.dll",
+          "directory": "batch",
+          "bytes": 5632,
+          "sha256": "2371928063787ed5364c7621dcbd14f70c008908c6a1f5f9372a3bb4d13f48bf",
+          "assembly": {
+            "name": "App_Web_mzetuyyx",
+            "version": "0.0.0.0",
+            "mvid": "6231be01-2c55-43a8-bdb9-540d67d92ebd"
+          },
+          "pe_timestamp": "2026-12-23T06:32:07Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "BannerControl",
+              "base": "System.Web.UI.UserControl",
+              "methods": 6,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.controls_banner_ascx",
+              "base": "BannerControl",
+              "methods": 5,
+              "fields": 1,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_mzetuyyx",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.bgkfe7sz",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_qgrxw0mk.dll",
+          "directory": "batch",
+          "bytes": 11776,
+          "sha256": "0f9509ddd3a17b61b00b2900a125418fca056fdf2fdd7bfc82a3c65bc5c97aae",
+          "assembly": {
+            "name": "App_Web_qgrxw0mk",
+            "version": "0.0.0.0",
+            "mvid": "b492b08f-18a1-4b4c-9739-a0c2a9361285"
+          },
+          "pe_timestamp": "2026-12-23T06:32:07Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 8,
+          "method_count": 66,
+          "field_count": 17,
+          "types": [
+            {
+              "name": "ProductsPage",
+              "base": "System.Web.UI.Page",
+              "methods": 4,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.products_aspx",
+              "base": "ProductsPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.support_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.default_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.contact_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "AboutPage",
+              "base": "System.Web.UI.Page",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.about_aspx",
+              "base": "AboutPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_qgrxw0mk",
+              "base": "System.Object",
+              "methods": 6,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_mzetuyyx",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.bgkfe7sz",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_vv4vcy1c.dll",
+          "directory": "batch",
+          "bytes": 7168,
+          "sha256": "c0ddb26c4d0a41cb380148444bfa4996909b2349d6cf8fe1ae4a27f31b16479d",
+          "assembly": {
+            "name": "App_Web_vv4vcy1c",
+            "version": "0.0.0.0",
+            "mvid": "e044d533-d1b5-4352-a45b-caaf7341b84a"
+          },
+          "pe_timestamp": "2026-12-23T06:32:07Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 17,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "SiteMaster",
+              "base": "System.Web.UI.MasterPage",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.site_master",
+              "base": "SiteMaster",
+              "methods": 10,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_vv4vcy1c",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.bgkfe7sz",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        }
+      ],
+      "requests": {
+        "cold_ms": {
+          "Default.aspx": 1216.19,
+          "About.aspx": 9.31,
+          "Contact.aspx": 3.32,
+          "Products.aspx": 6.88,
+          "Support.aspx": 3.82
+        },
+        "cold_other_pages_ms": 23.33,
+        "warm_default_ms": [
+          2.29,
+          2.25,
+          1.88,
+          2.54,
+          2.24
+        ],
+        "warm_median_ms": 2.25
+      }
+    },
+    "nobatch": {
+      "config": "compilation debug=\"false\" batch=\"false\" targetFramework=\"4.8\"",
+      "app_web_dll_count": 7,
+      "app_web_total_bytes": 47616,
+      "app_code_dll_count": 1,
+      "app_code_bytes": 3584,
+      "pdb_count": 0,
+      "pdb_total_bytes": 0,
+      "generated_cs_count": 0,
+      "generated_cs_bytes": 0,
+      "mapping_count": 8,
+      "page_mapping_count": 7,
+      "multi_path_assemblies": {},
+      "compiled_mappings": [
+        {
+          "file": "App_Code.compiled",
+          "virtual_path": "/appweb-nobatch/App_Code/",
+          "assembly": "App_Code.lxssiedw",
+          "type": null,
+          "flags": "140000",
+          "filedeps": []
+        },
+        {
+          "file": "about.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/About.aspx",
+          "assembly": "App_Web_about.aspx.cdcab7d2.ru96uolb",
+          "type": "ASP.about_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/About.aspx",
+            "/appweb-nobatch/About.aspx.cs",
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs",
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "banner.ascx.cc671b29.compiled",
+          "virtual_path": "/appweb-nobatch/Controls/Banner.ascx",
+          "assembly": "App_Web_banner.ascx.cc671b29.q4judfcq",
+          "type": "ASP.controls_banner_ascx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs"
+          ]
+        },
+        {
+          "file": "contact.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/Contact.aspx",
+          "assembly": "App_Web_contact.aspx.cdcab7d2.-auryxy8",
+          "type": "ASP.contact_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Contact.aspx",
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs",
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "default.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/Default.aspx",
+          "assembly": "App_Web_default.aspx.cdcab7d2.kolfljth",
+          "type": "ASP.default_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs",
+            "/appweb-nobatch/Default.aspx",
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "products.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/Products.aspx",
+          "assembly": "App_Web_products.aspx.cdcab7d2.4xeteyeu",
+          "type": "ASP.products_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs",
+            "/appweb-nobatch/Products.aspx",
+            "/appweb-nobatch/Products.aspx.cs",
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "site.master.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/Site.master",
+          "assembly": "App_Web_site.master.cdcab7d2.i_1lafgb",
+          "type": "ASP.site_master",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs"
+          ]
+        },
+        {
+          "file": "support.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-nobatch/Support.aspx",
+          "assembly": "App_Web_support.aspx.cdcab7d2.ah61iosh",
+          "type": "ASP.support_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-nobatch/Controls/Banner.ascx",
+            "/appweb-nobatch/Controls/Banner.ascx.cs",
+            "/appweb-nobatch/Site.master",
+            "/appweb-nobatch/Site.master.cs",
+            "/appweb-nobatch/Support.aspx"
+          ]
+        }
+      ],
+      "assemblies": [
+        {
+          "file": "App_Code.lxssiedw.dll",
+          "directory": "nobatch",
+          "bytes": 3584,
+          "sha256": "6e2fd3218a66c81c3ce3a0524feb670c98333411e7113ad3d49a529ce5fd792b",
+          "assembly": {
+            "name": "App_Code.lxssiedw",
+            "version": "0.0.0.0",
+            "mvid": "6c22a85c-a87d-4f48-aa10-f47ff910677c"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 1,
+          "method_count": 2,
+          "field_count": 0,
+          "types": [
+            {
+              "name": "Format",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": true
+            }
+          ],
+          "references": [
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_about.aspx.cdcab7d2.ru96uolb.dll",
+          "directory": "nobatch",
+          "bytes": 7168,
+          "sha256": "0b068bbbf64775bf9f23c68e990712cea7e2dfbaee40657377aa8c1ccfcff691",
+          "assembly": {
+            "name": "App_Web_about.aspx.cdcab7d2.ru96uolb",
+            "version": "0.0.0.0",
+            "mvid": "8b7a1638-7a9c-4b37-bf1b-2a251d22f887"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 16,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "AboutPage",
+              "base": "System.Web.UI.Page",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.about_aspx",
+              "base": "AboutPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_about_aspx_cdcab7d2_ru96uolb",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_banner.ascx.cc671b29.q4judfcq.dll",
+          "directory": "nobatch",
+          "bytes": 6144,
+          "sha256": "321165191b13b87fdcc03e5f01ecdeadb6fac5e45a6f267d343eb5e5c794a796",
+          "assembly": {
+            "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+            "version": "0.0.0.0",
+            "mvid": "f73d8e09-689d-4ca1-a030-35bb9376a3a8"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "BannerControl",
+              "base": "System.Web.UI.UserControl",
+              "methods": 6,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.controls_banner_ascx",
+              "base": "BannerControl",
+              "methods": 5,
+              "fields": 1,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_banner_ascx_cc671b29_q4judfcq",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_contact.aspx.cdcab7d2.-auryxy8.dll",
+          "directory": "nobatch",
+          "bytes": 6656,
+          "sha256": "ca8f0ca22db797ecbb1fb670e93838acf14eea977c4c728ca3da2f547014643b",
+          "assembly": {
+            "name": "App_Web_contact.aspx.cdcab7d2.-auryxy8",
+            "version": "0.0.0.0",
+            "mvid": "6abbe05c-728b-4fb1-b02a-5f79577e3a5b"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 2,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "ASP.contact_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_contact_aspx_cdcab7d2__auryxy8",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_default.aspx.cdcab7d2.kolfljth.dll",
+          "directory": "nobatch",
+          "bytes": 6656,
+          "sha256": "d938636fe4a40b0a73dd2b541d4ab27b816d4621dd6cfc58cb1d8c0291fd75e9",
+          "assembly": {
+            "name": "App_Web_default.aspx.cdcab7d2.kolfljth",
+            "version": "0.0.0.0",
+            "mvid": "4e76b095-1970-4889-8062-ac12eb621eb4"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 2,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "ASP.default_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_default_aspx_cdcab7d2_kolfljth",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_products.aspx.cdcab7d2.4xeteyeu.dll",
+          "directory": "nobatch",
+          "bytes": 7168,
+          "sha256": "728221413f1f6f8c2b6f6f3f067b6dca042de7b540b8edbbf5771801277e3b01",
+          "assembly": {
+            "name": "App_Web_products.aspx.cdcab7d2.4xeteyeu",
+            "version": "0.0.0.0",
+            "mvid": "c2945155-9eb2-4a2a-bb9e-a6e696377126"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 15,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "ProductsPage",
+              "base": "System.Web.UI.Page",
+              "methods": 4,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.products_aspx",
+              "base": "ProductsPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_products_aspx_cdcab7d2_4xeteyeu",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_site.master.cdcab7d2.i_1lafgb.dll",
+          "directory": "nobatch",
+          "bytes": 7168,
+          "sha256": "5d3a8d621da7329e0838b3d98007b7b17ace88b3c9a8638f74ee2e46975357f2",
+          "assembly": {
+            "name": "App_Web_site.master.cdcab7d2.i_1lafgb",
+            "version": "0.0.0.0",
+            "mvid": "7d9925a7-344b-49ab-b077-39b7700cca9b"
+          },
+          "pe_timestamp": "2026-12-23T06:32:08Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 17,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "SiteMaster",
+              "base": "System.Web.UI.MasterPage",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.site_master",
+              "base": "SiteMaster",
+              "methods": 10,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_site_master_cdcab7d2_i_1lafgb",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_support.aspx.cdcab7d2.ah61iosh.dll",
+          "directory": "nobatch",
+          "bytes": 6656,
+          "sha256": "b5cf629db4f39fe4be0665a5bb9b25b2fc4885cf4ce8d64142d6d7951017f303",
+          "assembly": {
+            "name": "App_Web_support.aspx.cdcab7d2.ah61iosh",
+            "version": "0.0.0.0",
+            "mvid": "df540c18-444e-4a99-a182-e2e251a850a4"
+          },
+          "pe_timestamp": "2026-12-23T06:32:09Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 2,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "ASP.support_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_support_aspx_cdcab7d2_ah61iosh",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_banner.ascx.cc671b29.q4judfcq",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.lxssiedw",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        }
+      ],
+      "requests": {
+        "cold_ms": {
+          "Default.aspx": 618.33,
+          "About.aspx": 142.91,
+          "Contact.aspx": 139.64,
+          "Products.aspx": 138.9,
+          "Support.aspx": 148.56
+        },
+        "cold_other_pages_ms": 570.01,
+        "warm_default_ms": [
+          1.48,
+          1.25,
+          1.2,
+          1.07,
+          1.82
+        ],
+        "warm_median_ms": 1.25
+      }
+    },
+    "debug": {
+      "config": "compilation debug=\"true\" batch=\"true\" targetFramework=\"4.8\"",
+      "app_web_dll_count": 3,
+      "app_web_total_bytes": 27648,
+      "app_code_dll_count": 1,
+      "app_code_bytes": 4096,
+      "pdb_count": 4,
+      "pdb_total_bytes": 102400,
+      "generated_cs_count": 16,
+      "generated_cs_bytes": 89090,
+      "mapping_count": 8,
+      "page_mapping_count": 7,
+      "multi_path_assemblies": {
+        "App_Web_4pj0igzk": [
+          "/appweb-debug/About.aspx",
+          "/appweb-debug/Contact.aspx",
+          "/appweb-debug/Default.aspx",
+          "/appweb-debug/Products.aspx",
+          "/appweb-debug/Support.aspx"
+        ]
+      },
+      "compiled_mappings": [
+        {
+          "file": "App_Code.compiled",
+          "virtual_path": "/appweb-debug/App_Code/",
+          "assembly": "App_Code.7rv1vp-i",
+          "type": null,
+          "flags": "140000",
+          "filedeps": []
+        },
+        {
+          "file": "about.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/About.aspx",
+          "assembly": "App_Web_4pj0igzk",
+          "type": "ASP.about_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/About.aspx",
+            "/appweb-debug/About.aspx.cs",
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs",
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs"
+          ]
+        },
+        {
+          "file": "banner.ascx.cc671b29.compiled",
+          "virtual_path": "/appweb-debug/Controls/Banner.ascx",
+          "assembly": "App_Web_kqvvkjuu",
+          "type": "ASP.controls_banner_ascx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs"
+          ]
+        },
+        {
+          "file": "contact.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/Contact.aspx",
+          "assembly": "App_Web_4pj0igzk",
+          "type": "ASP.contact_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Contact.aspx",
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs",
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs"
+          ]
+        },
+        {
+          "file": "default.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/Default.aspx",
+          "assembly": "App_Web_4pj0igzk",
+          "type": "ASP.default_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs",
+            "/appweb-debug/Default.aspx",
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs"
+          ]
+        },
+        {
+          "file": "products.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/Products.aspx",
+          "assembly": "App_Web_4pj0igzk",
+          "type": "ASP.products_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs",
+            "/appweb-debug/Products.aspx",
+            "/appweb-debug/Products.aspx.cs",
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs"
+          ]
+        },
+        {
+          "file": "site.master.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/Site.master",
+          "assembly": "App_Web_mywp51g5",
+          "type": "ASP.site_master",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs"
+          ]
+        },
+        {
+          "file": "support.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-debug/Support.aspx",
+          "assembly": "App_Web_4pj0igzk",
+          "type": "ASP.support_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-debug/Controls/Banner.ascx",
+            "/appweb-debug/Controls/Banner.ascx.cs",
+            "/appweb-debug/Site.master",
+            "/appweb-debug/Site.master.cs",
+            "/appweb-debug/Support.aspx"
+          ]
+        }
+      ],
+      "assemblies": [
+        {
+          "file": "App_Code.7rv1vp-i.dll",
+          "directory": "debug",
+          "bytes": 4096,
+          "sha256": "7dcbbe6098e1e81dd872b9b3fcd40faeb1d2115bc4a7a9a85cd22436c645ef08",
+          "assembly": {
+            "name": "App_Code.7rv1vp-i",
+            "version": "0.0.0.0",
+            "mvid": "e566738a-7609-4812-a7d2-d897e3706664"
+          },
+          "pe_timestamp": "2026-12-23T06:32:09Z",
+          "pdb": {
+            "path": "c:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\\appweb-debug\\e34b1aa0\\225c67e\\App_Code.7rv1vp-i.pdb",
+            "guid": "c12dce7b-d6bf-4ef7-97a1-3062b33a993c"
+          },
+          "type_count": 1,
+          "method_count": 2,
+          "field_count": 0,
+          "types": [
+            {
+              "name": "Format",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": true
+            }
+          ],
+          "references": [
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_4pj0igzk.dll",
+          "directory": "debug",
+          "bytes": 13312,
+          "sha256": "3c51daf85aaddbe252ae1be91ae3b3dfbb5ee46fa2ae94aad087c8f48a834548",
+          "assembly": {
+            "name": "App_Web_4pj0igzk",
+            "version": "0.0.0.0",
+            "mvid": "5c41b6b7-d694-4f11-b440-7cd10f973c18"
+          },
+          "pe_timestamp": "2026-12-23T06:32:09Z",
+          "pdb": {
+            "path": "c:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\\appweb-debug\\e34b1aa0\\225c67e\\App_Web_4pj0igzk.pdb",
+            "guid": "4dc13d8f-038d-4779-bfb9-43ddd714cd3d"
+          },
+          "type_count": 8,
+          "method_count": 66,
+          "field_count": 17,
+          "types": [
+            {
+              "name": "ASP.contact_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "AboutPage",
+              "base": "System.Web.UI.Page",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.about_aspx",
+              "base": "AboutPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ProductsPage",
+              "base": "System.Web.UI.Page",
+              "methods": 4,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.products_aspx",
+              "base": "ProductsPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.default_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.support_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_4pj0igzk",
+              "base": "System.Object",
+              "methods": 6,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_kqvvkjuu",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.7rv1vp-i",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_kqvvkjuu.dll",
+          "directory": "debug",
+          "bytes": 6656,
+          "sha256": "68159b025c034e8562a7bf7d0b85780387ee6c4a7bfc63ff984a7320077cdeb3",
+          "assembly": {
+            "name": "App_Web_kqvvkjuu",
+            "version": "0.0.0.0",
+            "mvid": "8f011c0e-74fb-4001-a1a8-b43473446969"
+          },
+          "pe_timestamp": "2026-12-23T06:32:09Z",
+          "pdb": {
+            "path": "c:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\\appweb-debug\\e34b1aa0\\225c67e\\App_Web_kqvvkjuu.pdb",
+            "guid": "bae0d395-60c7-4ae8-a0e1-73deb0e44bac"
+          },
+          "type_count": 3,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "BannerControl",
+              "base": "System.Web.UI.UserControl",
+              "methods": 6,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.controls_banner_ascx",
+              "base": "BannerControl",
+              "methods": 5,
+              "fields": 1,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_kqvvkjuu",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.7rv1vp-i",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_mywp51g5.dll",
+          "directory": "debug",
+          "bytes": 7680,
+          "sha256": "b032197ddf5423317ab8dacaf01b399640f8f27dea4531dbb23001ef929b9bb9",
+          "assembly": {
+            "name": "App_Web_mywp51g5",
+            "version": "0.0.0.0",
+            "mvid": "bd430695-0c34-4ec0-8d6b-1ea87ee755cd"
+          },
+          "pe_timestamp": "2026-12-23T06:32:09Z",
+          "pdb": {
+            "path": "c:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\\appweb-debug\\e34b1aa0\\225c67e\\App_Web_mywp51g5.pdb",
+            "guid": "e3633236-c8f7-4b37-ab7e-5db7ae61fac9"
+          },
+          "type_count": 3,
+          "method_count": 17,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "SiteMaster",
+              "base": "System.Web.UI.MasterPage",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.site_master",
+              "base": "SiteMaster",
+              "methods": 10,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_mywp51g5",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code.7rv1vp-i",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        }
+      ],
+      "requests": {
+        "cold_ms": {
+          "Default.aspx": 679.34,
+          "About.aspx": 6.54,
+          "Contact.aspx": 2.55,
+          "Products.aspx": 6.71,
+          "Support.aspx": 6.16
+        },
+        "cold_other_pages_ms": 21.96,
+        "warm_default_ms": [
+          2.86,
+          3.01,
+          1.6,
+          1.36,
+          9.94
+        ],
+        "warm_median_ms": 2.86
+      }
+    },
+    "pre": {
+      "config": "aspnet_compiler -p C:\\appweb-lab\\site-batch -v /appweb-pre C:\\appweb-lab\\site-pre",
+      "app_web_dll_count": 3,
+      "app_web_total_bytes": 24576,
+      "app_code_dll_count": 1,
+      "app_code_bytes": 3584,
+      "pdb_count": 0,
+      "pdb_total_bytes": 0,
+      "generated_cs_count": 0,
+      "generated_cs_bytes": 0,
+      "mapping_count": 8,
+      "page_mapping_count": 7,
+      "multi_path_assemblies": {
+        "App_Web_2vxlemtm": [
+          "/appweb-pre/About.aspx",
+          "/appweb-pre/Contact.aspx",
+          "/appweb-pre/Default.aspx",
+          "/appweb-pre/Products.aspx",
+          "/appweb-pre/Support.aspx"
+        ]
+      },
+      "compiled_mappings": [
+        {
+          "file": "App_Code.compiled",
+          "virtual_path": "/appweb-pre/App_Code/",
+          "assembly": "App_Code",
+          "type": null,
+          "flags": "140000",
+          "filedeps": []
+        },
+        {
+          "file": "about.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/About.aspx",
+          "assembly": "App_Web_2vxlemtm",
+          "type": "ASP.about_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/About.aspx",
+            "/appweb-pre/About.aspx.cs",
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs",
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs"
+          ]
+        },
+        {
+          "file": "banner.ascx.cc671b29.compiled",
+          "virtual_path": "/appweb-pre/Controls/Banner.ascx",
+          "assembly": "App_Web_i15r34bb",
+          "type": "ASP.controls_banner_ascx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs"
+          ]
+        },
+        {
+          "file": "contact.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/Contact.aspx",
+          "assembly": "App_Web_2vxlemtm",
+          "type": "ASP.contact_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Contact.aspx",
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs",
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs"
+          ]
+        },
+        {
+          "file": "default.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/Default.aspx",
+          "assembly": "App_Web_2vxlemtm",
+          "type": "ASP.default_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs",
+            "/appweb-pre/Default.aspx",
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs"
+          ]
+        },
+        {
+          "file": "products.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/Products.aspx",
+          "assembly": "App_Web_2vxlemtm",
+          "type": "ASP.products_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs",
+            "/appweb-pre/Products.aspx",
+            "/appweb-pre/Products.aspx.cs",
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs"
+          ]
+        },
+        {
+          "file": "site.master.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/Site.master",
+          "assembly": "App_Web_cugcaqd5",
+          "type": "ASP.site_master",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs"
+          ]
+        },
+        {
+          "file": "support.aspx.cdcab7d2.compiled",
+          "virtual_path": "/appweb-pre/Support.aspx",
+          "assembly": "App_Web_2vxlemtm",
+          "type": "ASP.support_aspx",
+          "flags": "110000",
+          "filedeps": [
+            "/appweb-pre/Controls/Banner.ascx",
+            "/appweb-pre/Controls/Banner.ascx.cs",
+            "/appweb-pre/Site.master",
+            "/appweb-pre/Site.master.cs",
+            "/appweb-pre/Support.aspx"
+          ]
+        }
+      ],
+      "assemblies": [
+        {
+          "file": "App_Code.dll",
+          "directory": "pre",
+          "bytes": 3584,
+          "sha256": "d3042755d0c9dca428d9de14d4e9c6b1606e85bd78065443d1c54eb6e0e59ebd",
+          "assembly": {
+            "name": "App_Code",
+            "version": "0.0.0.0",
+            "mvid": "99529926-ab6f-4f4f-be7f-449ac5a34ed2"
+          },
+          "pe_timestamp": "2026-12-23T06:31:54Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 1,
+          "method_count": 2,
+          "field_count": 0,
+          "types": [
+            {
+              "name": "Format",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": true
+            }
+          ],
+          "references": [
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_2vxlemtm.dll",
+          "directory": "pre",
+          "bytes": 11776,
+          "sha256": "dd59abc885f50016fbd3e54dbb0fa08facc29d790ac079d08d05001731aaba9b",
+          "assembly": {
+            "name": "App_Web_2vxlemtm",
+            "version": "0.0.0.0",
+            "mvid": "b6a263a6-a761-44ad-8f46-a70eb9db4c99"
+          },
+          "pe_timestamp": "2026-12-23T06:31:55Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 8,
+          "method_count": 66,
+          "field_count": 17,
+          "types": [
+            {
+              "name": "ASP.default_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.support_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.contact_aspx",
+              "base": "System.Web.UI.Page",
+              "methods": 11,
+              "fields": 3,
+              "isPublic": true
+            },
+            {
+              "name": "AboutPage",
+              "base": "System.Web.UI.Page",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.about_aspx",
+              "base": "AboutPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ProductsPage",
+              "base": "System.Web.UI.Page",
+              "methods": 4,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.products_aspx",
+              "base": "ProductsPage",
+              "methods": 9,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_2vxlemtm",
+              "base": "System.Object",
+              "methods": 6,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Web_i15r34bb",
+              "version": "0.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_cugcaqd5.dll",
+          "directory": "pre",
+          "bytes": 7168,
+          "sha256": "906837873ff79b33b131d7e9f87eed1c035cc79aeec2ae02eadbb04519b7e6d7",
+          "assembly": {
+            "name": "App_Web_cugcaqd5",
+            "version": "0.0.0.0",
+            "mvid": "e1955e4c-7524-4d5f-a648-63905918b9c0"
+          },
+          "pe_timestamp": "2026-12-23T06:31:55Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 17,
+          "field_count": 4,
+          "types": [
+            {
+              "name": "SiteMaster",
+              "base": "System.Web.UI.MasterPage",
+              "methods": 5,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.site_master",
+              "base": "SiteMaster",
+              "methods": 10,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_cugcaqd5",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        },
+        {
+          "file": "App_Web_i15r34bb.dll",
+          "directory": "pre",
+          "bytes": 5632,
+          "sha256": "9d921e76158956e54655bf6e6bee79067004198a005f4750d3dfdec9b39f2247",
+          "assembly": {
+            "name": "App_Web_i15r34bb",
+            "version": "0.0.0.0",
+            "mvid": "89d2afdf-13ec-4634-8402-83a3f232712e"
+          },
+          "pe_timestamp": "2026-12-23T06:31:55Z",
+          "pdb": {
+            "path": null,
+            "guid": null
+          },
+          "type_count": 3,
+          "method_count": 13,
+          "field_count": 3,
+          "types": [
+            {
+              "name": "BannerControl",
+              "base": "System.Web.UI.UserControl",
+              "methods": 6,
+              "fields": 2,
+              "isPublic": true
+            },
+            {
+              "name": "ASP.controls_banner_ascx",
+              "base": "BannerControl",
+              "methods": 5,
+              "fields": 1,
+              "isPublic": true
+            },
+            {
+              "name": "__ASP.FastObjectFactory_app_web_i15r34bb",
+              "base": "System.Object",
+              "methods": 2,
+              "fields": 0,
+              "isPublic": false
+            }
+          ],
+          "references": [
+            {
+              "name": "System.Web",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "mscorlib",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "System",
+              "version": "4.0.0.0"
+            },
+            {
+              "name": "App_Code",
+              "version": "0.0.0.0"
+            }
+          ],
+          "resources": []
+        }
+      ],
+      "requests": {
+        "cold_ms": {
+          "Default.aspx": 203.5,
+          "About.aspx": 8.54,
+          "Contact.aspx": 3.95,
+          "Products.aspx": 9.38,
+          "Support.aspx": 5.66
+        },
+        "cold_other_pages_ms": 27.53,
+        "warm_default_ms": [
+          2.09,
+          1.37,
+          1.32,
+          1.26,
+          1.18
+        ],
+        "warm_median_ms": 1.32
+      }
+    }
+  },
+  "decompilation": {
+    "batch/App_Web_mzetuyyx.dll": {
+      "file": "App_Web_mzetuyyx.dll",
+      "lines": 118,
+      "bytes": 3488,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Controls/Banner.ascx"
+      ]
+    },
+    "batch/App_Web_qgrxw0mk.dll": {
+      "file": "App_Web_qgrxw0mk.dll",
+      "lines": 600,
+      "bytes": 22013,
+      "classes": 8,
+      "markers": [
+        "APPWEB_MARKER_ABOUT",
+        "APPWEB_MARKER_CONTACT",
+        "APPWEB_MARKER_DEFAULT",
+        "APPWEB_MARKER_PRODUCTS",
+        "APPWEB_MARKER_SUPPORT",
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "secrets": [
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "virtual_paths": [
+        "About.aspx",
+        "Contact.aspx",
+        "Default.aspx",
+        "Products.aspx",
+        "Support.aspx"
+      ]
+    },
+    "batch/App_Web_vv4vcy1c.dll": {
+      "file": "App_Web_vv4vcy1c.dll",
+      "lines": 196,
+      "bytes": 7022,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Site.master"
+      ]
+    },
+    "debug/App_Web_4pj0igzk.dll": {
+      "file": "App_Web_4pj0igzk.dll",
+      "lines": 614,
+      "bytes": 22644,
+      "classes": 8,
+      "markers": [
+        "APPWEB_MARKER_ABOUT",
+        "APPWEB_MARKER_CONTACT",
+        "APPWEB_MARKER_DEFAULT",
+        "APPWEB_MARKER_PRODUCTS",
+        "APPWEB_MARKER_SUPPORT",
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "secrets": [
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "virtual_paths": [
+        "About.aspx",
+        "Contact.aspx",
+        "Default.aspx",
+        "Products.aspx",
+        "Support.aspx"
+      ]
+    },
+    "debug/App_Web_kqvvkjuu.dll": {
+      "file": "App_Web_kqvvkjuu.dll",
+      "lines": 120,
+      "bytes": 3764,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Controls/Banner.ascx"
+      ]
+    },
+    "debug/App_Web_mywp51g5.dll": {
+      "file": "App_Web_mywp51g5.dll",
+      "lines": 198,
+      "bytes": 7298,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Site.master"
+      ]
+    },
+    "nobatch/App_Web_about.aspx.cdcab7d2.ru96uolb.dll": {
+      "file": "App_Web_about.aspx.cdcab7d2.ru96uolb.dll",
+      "lines": 167,
+      "bytes": 5852,
+      "classes": 3,
+      "markers": [
+        "APPWEB_MARKER_ABOUT",
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "secrets": [
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "virtual_paths": [
+        "About.aspx"
+      ]
+    },
+    "nobatch/App_Web_banner.ascx.cc671b29.q4judfcq.dll": {
+      "file": "App_Web_banner.ascx.cc671b29.q4judfcq.dll",
+      "lines": 118,
+      "bytes": 3530,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Controls/Banner.ascx"
+      ]
+    },
+    "nobatch/App_Web_contact.aspx.cdcab7d2.-auryxy8.dll": {
+      "file": "App_Web_contact.aspx.cdcab7d2.-auryxy8.dll",
+      "lines": 135,
+      "bytes": 4704,
+      "classes": 2,
+      "markers": [
+        "APPWEB_MARKER_CONTACT"
+      ],
+      "secrets": [],
+      "virtual_paths": [
+        "Contact.aspx"
+      ]
+    },
+    "nobatch/App_Web_default.aspx.cdcab7d2.kolfljth.dll": {
+      "file": "App_Web_default.aspx.cdcab7d2.kolfljth.dll",
+      "lines": 135,
+      "bytes": 4704,
+      "classes": 2,
+      "markers": [
+        "APPWEB_MARKER_DEFAULT"
+      ],
+      "secrets": [],
+      "virtual_paths": [
+        "Default.aspx"
+      ]
+    },
+    "nobatch/App_Web_products.aspx.cdcab7d2.4xeteyeu.dll": {
+      "file": "App_Web_products.aspx.cdcab7d2.4xeteyeu.dll",
+      "lines": 162,
+      "bytes": 5854,
+      "classes": 3,
+      "markers": [
+        "APPWEB_MARKER_PRODUCTS"
+      ],
+      "secrets": [],
+      "virtual_paths": [
+        "Products.aspx"
+      ]
+    },
+    "nobatch/App_Web_site.master.cdcab7d2.i_1lafgb.dll": {
+      "file": "App_Web_site.master.cdcab7d2.i_1lafgb.dll",
+      "lines": 196,
+      "bytes": 7064,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Site.master"
+      ]
+    },
+    "nobatch/App_Web_support.aspx.cdcab7d2.ah61iosh.dll": {
+      "file": "App_Web_support.aspx.cdcab7d2.ah61iosh.dll",
+      "lines": 135,
+      "bytes": 4704,
+      "classes": 2,
+      "markers": [
+        "APPWEB_MARKER_SUPPORT"
+      ],
+      "secrets": [],
+      "virtual_paths": [
+        "Support.aspx"
+      ]
+    },
+    "pre/App_Web_2vxlemtm.dll": {
+      "file": "App_Web_2vxlemtm.dll",
+      "lines": 603,
+      "bytes": 22031,
+      "classes": 8,
+      "markers": [
+        "APPWEB_MARKER_ABOUT",
+        "APPWEB_MARKER_CONTACT",
+        "APPWEB_MARKER_DEFAULT",
+        "APPWEB_MARKER_PRODUCTS",
+        "APPWEB_MARKER_SUPPORT",
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "secrets": [
+        "APPWEB_SECRET_ABOUT"
+      ],
+      "virtual_paths": [
+        "About.aspx",
+        "Contact.aspx",
+        "Default.aspx",
+        "Products.aspx",
+        "Support.aspx"
+      ]
+    },
+    "pre/App_Web_cugcaqd5.dll": {
+      "file": "App_Web_cugcaqd5.dll",
+      "lines": 196,
+      "bytes": 7022,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Site.master"
+      ]
+    },
+    "pre/App_Web_i15r34bb.dll": {
+      "file": "App_Web_i15r34bb.dll",
+      "lines": 118,
+      "bytes": 3488,
+      "classes": 3,
+      "markers": [],
+      "secrets": [],
+      "virtual_paths": [
+        "Controls/Banner.ascx"
+      ]
+    }
+  }
+}

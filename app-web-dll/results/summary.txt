@@ -1,0 +1,62 @@
+variant  App_Web DLLs  App_Web bytes  App_Code DLLs  PDBs  .cs  mapped  Default cold ms  other pages ms  warm median ms
+batch               3          24576              1     0    0       7         1216.19           23.33            2.25
+nobatch             7          47616              1     0    0       7          618.33          570.01            1.25
+debug               3          27648              1     4   16       7          679.34           21.96            2.86
+pre                 3          24576              1     0    0       7          203.50           27.53            1.32
+
+== batch: compilation debug="false" batch="true" targetFramework="4.8"
+  multi-page assembly App_Web_qgrxw0mk: /appweb-batch/About.aspx, /appweb-batch/Contact.aspx, /appweb-batch/Default.aspx, /appweb-batch/Products.aspx, /appweb-batch/Support.aspx
+  /appweb-batch/About.aspx -> App_Web_qgrxw0mk / ASP.about_aspx
+  /appweb-batch/Controls/Banner.ascx -> App_Web_mzetuyyx / ASP.controls_banner_ascx
+  /appweb-batch/Contact.aspx -> App_Web_qgrxw0mk / ASP.contact_aspx
+  /appweb-batch/Default.aspx -> App_Web_qgrxw0mk / ASP.default_aspx
+  /appweb-batch/Products.aspx -> App_Web_qgrxw0mk / ASP.products_aspx
+  /appweb-batch/Site.master -> App_Web_vv4vcy1c / ASP.site_master
+  /appweb-batch/Support.aspx -> App_Web_qgrxw0mk / ASP.support_aspx
+
+== nobatch: compilation debug="false" batch="false" targetFramework="4.8"
+  /appweb-nobatch/About.aspx -> App_Web_about.aspx.cdcab7d2.ru96uolb / ASP.about_aspx
+  /appweb-nobatch/Controls/Banner.ascx -> App_Web_banner.ascx.cc671b29.q4judfcq / ASP.controls_banner_ascx
+  /appweb-nobatch/Contact.aspx -> App_Web_contact.aspx.cdcab7d2.-auryxy8 / ASP.contact_aspx
+  /appweb-nobatch/Default.aspx -> App_Web_default.aspx.cdcab7d2.kolfljth / ASP.default_aspx
+  /appweb-nobatch/Products.aspx -> App_Web_products.aspx.cdcab7d2.4xeteyeu / ASP.products_aspx
+  /appweb-nobatch/Site.master -> App_Web_site.master.cdcab7d2.i_1lafgb / ASP.site_master
+  /appweb-nobatch/Support.aspx -> App_Web_support.aspx.cdcab7d2.ah61iosh / ASP.support_aspx
+
+== debug: compilation debug="true" batch="true" targetFramework="4.8"
+  multi-page assembly App_Web_4pj0igzk: /appweb-debug/About.aspx, /appweb-debug/Contact.aspx, /appweb-debug/Default.aspx, /appweb-debug/Products.aspx, /appweb-debug/Support.aspx
+  /appweb-debug/About.aspx -> App_Web_4pj0igzk / ASP.about_aspx
+  /appweb-debug/Controls/Banner.ascx -> App_Web_kqvvkjuu / ASP.controls_banner_ascx
+  /appweb-debug/Contact.aspx -> App_Web_4pj0igzk / ASP.contact_aspx
+  /appweb-debug/Default.aspx -> App_Web_4pj0igzk / ASP.default_aspx
+  /appweb-debug/Products.aspx -> App_Web_4pj0igzk / ASP.products_aspx
+  /appweb-debug/Site.master -> App_Web_mywp51g5 / ASP.site_master
+  /appweb-debug/Support.aspx -> App_Web_4pj0igzk / ASP.support_aspx
+
+== pre: aspnet_compiler -p C:\appweb-lab\site-batch -v /appweb-pre C:\appweb-lab\site-pre
+  multi-page assembly App_Web_2vxlemtm: /appweb-pre/About.aspx, /appweb-pre/Contact.aspx, /appweb-pre/Default.aspx, /appweb-pre/Products.aspx, /appweb-pre/Support.aspx
+  /appweb-pre/About.aspx -> App_Web_2vxlemtm / ASP.about_aspx
+  /appweb-pre/Controls/Banner.ascx -> App_Web_i15r34bb / ASP.controls_banner_ascx
+  /appweb-pre/Contact.aspx -> App_Web_2vxlemtm / ASP.contact_aspx
+  /appweb-pre/Default.aspx -> App_Web_2vxlemtm / ASP.default_aspx
+  /appweb-pre/Products.aspx -> App_Web_2vxlemtm / ASP.products_aspx
+  /appweb-pre/Site.master -> App_Web_cugcaqd5 / ASP.site_master
+  /appweb-pre/Support.aspx -> App_Web_2vxlemtm / ASP.support_aspx
+
+== decompilation
+  batch/App_Web_mzetuyyx.dll: 118 lines, classes=3, markers=, paths=Controls/Banner.ascx
+  batch/App_Web_qgrxw0mk.dll: 600 lines, classes=8, markers=APPWEB_MARKER_ABOUT,APPWEB_MARKER_CONTACT,APPWEB_MARKER_DEFAULT,APPWEB_MARKER_PRODUCTS,APPWEB_MARKER_SUPPORT,APPWEB_SECRET_ABOUT, paths=About.aspx,Contact.aspx,Default.aspx,Products.aspx,Support.aspx
+  batch/App_Web_vv4vcy1c.dll: 196 lines, classes=3, markers=, paths=Site.master
+  debug/App_Web_4pj0igzk.dll: 614 lines, classes=8, markers=APPWEB_MARKER_ABOUT,APPWEB_MARKER_CONTACT,APPWEB_MARKER_DEFAULT,APPWEB_MARKER_PRODUCTS,APPWEB_MARKER_SUPPORT,APPWEB_SECRET_ABOUT, paths=About.aspx,Contact.aspx,Default.aspx,Products.aspx,Support.aspx
+  debug/App_Web_kqvvkjuu.dll: 120 lines, classes=3, markers=, paths=Controls/Banner.ascx
+  debug/App_Web_mywp51g5.dll: 198 lines, classes=3, markers=, paths=Site.master
+  nobatch/App_Web_about.aspx.cdcab7d2.ru96uolb.dll: 167 lines, classes=3, markers=APPWEB_MARKER_ABOUT,APPWEB_SECRET_ABOUT, paths=About.aspx
+  nobatch/App_Web_banner.ascx.cc671b29.q4judfcq.dll: 118 lines, classes=3, markers=, paths=Controls/Banner.ascx
+  nobatch/App_Web_contact.aspx.cdcab7d2.-auryxy8.dll: 135 lines, classes=2, markers=APPWEB_MARKER_CONTACT, paths=Contact.aspx
+  nobatch/App_Web_default.aspx.cdcab7d2.kolfljth.dll: 135 lines, classes=2, markers=APPWEB_MARKER_DEFAULT, paths=Default.aspx
+  nobatch/App_Web_products.aspx.cdcab7d2.4xeteyeu.dll: 162 lines, classes=3, markers=APPWEB_MARKER_PRODUCTS, paths=Products.aspx
+  nobatch/App_Web_site.master.cdcab7d2.i_1lafgb.dll: 196 lines, classes=3, markers=, paths=Site.master
+  nobatch/App_Web_support.aspx.cdcab7d2.ah61iosh.dll: 135 lines, classes=2, markers=APPWEB_MARKER_SUPPORT, paths=Support.aspx
+  pre/App_Web_2vxlemtm.dll: 603 lines, classes=8, markers=APPWEB_MARKER_ABOUT,APPWEB_MARKER_CONTACT,APPWEB_MARKER_DEFAULT,APPWEB_MARKER_PRODUCTS,APPWEB_MARKER_SUPPORT,APPWEB_SECRET_ABOUT, paths=About.aspx,Contact.aspx,Default.aspx,Products.aspx,Support.aspx
+  pre/App_Web_cugcaqd5.dll: 196 lines, classes=3, markers=, paths=Site.master
+  pre/App_Web_i15r34bb.dll: 118 lines, classes=3, markers=, paths=Controls/Banner.ascx

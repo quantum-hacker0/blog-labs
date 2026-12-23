@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "vm": "libvirt domain clfs_dbgee",
+    "os": "Windows Server 2025 Standard Evaluation, build 10.0.26100.32230",
+    "iis": "Default Web Site, ASP.NET 4.8",
+    "aspnet_compiler": "4.8.9032.0",
+    "collector": "Invoke-WebRequest, Stopwatch, one cold application per variant after touching Web.config"
+  },
+  "variants": {
+    "batch": {
+      "config": "compilation debug=\"false\" batch=\"true\" targetFramework=\"4.8\"",
+      "cold_ms": {
+        "Default.aspx": 1216.19,
+        "About.aspx": 9.31,
+        "Contact.aspx": 3.32,
+        "Products.aspx": 6.88,
+        "Support.aspx": 3.82
+      },
+      "cold_bytes": {
+        "Default.aspx": 806,
+        "About.aspx": 915,
+        "Contact.aspx": 806,
+        "Products.aspx": 956,
+        "Support.aspx": 806
+      },
+      "warm_default_ms": [2.29, 2.25, 1.88, 2.54, 2.24]
+    },
+    "nobatch": {
+      "config": "compilation debug=\"false\" batch=\"false\" targetFramework=\"4.8\"",
+      "cold_ms": {
+        "Default.aspx": 618.33,
+        "About.aspx": 142.91,
+        "Contact.aspx": 139.64,
+        "Products.aspx": 138.90,
+        "Support.aspx": 148.56
+      },
+      "warm_default_ms": [1.48, 1.25, 1.20, 1.07, 1.82]
+    },
+    "debug": {
+      "config": "compilation debug=\"true\" batch=\"true\" targetFramework=\"4.8\"",
+      "cold_ms": {
+        "Default.aspx": 679.34,
+        "About.aspx": 6.54,
+        "Contact.aspx": 2.55,
+        "Products.aspx": 6.71,
+        "Support.aspx": 6.16
+      },
+      "warm_default_ms": [2.86, 3.01, 1.60, 1.36, 9.94]
+    },
+    "pre": {
+      "config": "aspnet_compiler -p C:\\appweb-lab\\site-batch -v /appweb-pre C:\\appweb-lab\\site-pre",
+      "cold_ms": {
+        "Default.aspx": 203.50,
+        "About.aspx": 8.54,
+        "Contact.aspx": 3.95,
+        "Products.aspx": 9.38,
+        "Support.aspx": 5.66
+      },
+      "warm_default_ms": [2.09, 1.37, 1.32, 1.26, 1.18]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-debug/Site.master" hash="1b8112ac4" filehash="b272b0ee0726ca5d" flags="110000" assembly="App_Web_mywp51g5" type="ASP.site_master">
+    <filedeps>
+        <filedep name="/appweb-debug/Site.master" />
+        <filedep name="/appweb-debug/Site.master.cs" />
+    </filedeps>
+</preserve>

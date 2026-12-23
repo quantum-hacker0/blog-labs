@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-nobatch/Products.aspx" hash="27081c84c" filehash="ddd7d849ea3adffa" flags="110000" assembly="App_Web_products.aspx.cdcab7d2.4xeteyeu" type="ASP.products_aspx">
+    <filedeps>
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx" />
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx.cs" />
+        <filedep name="/appweb-nobatch/Products.aspx" />
+        <filedep name="/appweb-nobatch/Products.aspx.cs" />
+        <filedep name="/appweb-nobatch/Site.master" />
+        <filedep name="/appweb-nobatch/Site.master.cs" />
+    </filedeps>
+</preserve>

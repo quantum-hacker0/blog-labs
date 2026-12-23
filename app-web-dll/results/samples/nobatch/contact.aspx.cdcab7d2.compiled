@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-nobatch/Contact.aspx" hash="27081c84c" filehash="734cf07d0cec564a" flags="110000" assembly="App_Web_contact.aspx.cdcab7d2.-auryxy8" type="ASP.contact_aspx">
+    <filedeps>
+        <filedep name="/appweb-nobatch/Contact.aspx" />
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx" />
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx.cs" />
+        <filedep name="/appweb-nobatch/Site.master" />
+        <filedep name="/appweb-nobatch/Site.master.cs" />
+    </filedeps>
+</preserve>

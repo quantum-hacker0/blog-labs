@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-nobatch/Site.master" hash="27081c84c" filehash="8d04d11c959ae8d3" flags="110000" assembly="App_Web_site.master.cdcab7d2.i_1lafgb" type="ASP.site_master">
+    <filedeps>
+        <filedep name="/appweb-nobatch/Site.master" />
+        <filedep name="/appweb-nobatch/Site.master.cs" />
+    </filedeps>
+</preserve>

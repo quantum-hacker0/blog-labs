@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-debug/About.aspx" hash="1b8112ac4" filehash="dbffa89a7944f24b" flags="110000" assembly="App_Web_4pj0igzk" type="ASP.about_aspx">
+    <filedeps>
+        <filedep name="/appweb-debug/About.aspx" />
+        <filedep name="/appweb-debug/About.aspx.cs" />
+        <filedep name="/appweb-debug/Controls/Banner.ascx" />
+        <filedep name="/appweb-debug/Controls/Banner.ascx.cs" />
+        <filedep name="/appweb-debug/Site.master" />
+        <filedep name="/appweb-debug/Site.master.cs" />
+    </filedeps>
+</preserve>

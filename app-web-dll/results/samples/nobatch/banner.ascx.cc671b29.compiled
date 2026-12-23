@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/appweb-nobatch/Controls/Banner.ascx" hash="27081c84c" filehash="9761150e2ba3e3d5" flags="110000" assembly="App_Web_banner.ascx.cc671b29.q4judfcq" type="ASP.controls_banner_ascx">
+    <filedeps>
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx" />
+        <filedep name="/appweb-nobatch/Controls/Banner.ascx.cs" />
+    </filedeps>
+</preserve>
