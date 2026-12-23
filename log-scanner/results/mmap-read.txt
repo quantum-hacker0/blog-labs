@@ -1,0 +1,124 @@
+# mmap vs read sequential pass benchmark
+# kernel: 6.8.0-149-generic
+# host: 12th Gen Intel(R) Core(TM) i5-1235U, 12 logical CPUs
+# log: access.log (1073741824 bytes)
+# runs: 5 timed runs after one warmup, pinned with taskset -c 2, page cache warm unless --drop
+
+== read buf=65536
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1566s throughput=6.39GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1618s throughput=6.18GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1579s throughput=6.33GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1545s throughput=6.47GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1586s throughput=6.30GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+== read buf=1048576
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.1665s throughput=6.01GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.1631s throughput=6.13GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.1531s throughput=6.53GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.1482s throughput=6.75GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.1502s throughput=6.66GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+== mmap lazy
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1325s throughput=7.55GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1359s throughput=7.36GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1340s throughput=7.46GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1292s throughput=7.74GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1350s throughput=7.41GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== mmap MAP_POPULATE
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1333s throughput=7.50GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1299s throughput=7.70GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1311s throughput=7.63GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1279s throughput=7.82GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1383s throughput=7.23GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== mmap MADV_SEQUENTIAL
+mode=mmap bytes=1073741824 buf=0 madv=sequential populate=0 time=0.1315s throughput=7.61GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=sequential populate=0 time=0.1296s throughput=7.72GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=sequential populate=0 time=0.1305s throughput=7.66GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=sequential populate=0 time=0.1266s throughput=7.90GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=sequential populate=0 time=0.1369s throughput=7.31GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== mmap MADV_WILLNEED
+mode=mmap bytes=1073741824 buf=0 madv=willneed populate=0 time=0.1336s throughput=7.48GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=willneed populate=0 time=0.1401s throughput=7.14GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=willneed populate=0 time=0.1455s throughput=6.88GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=willneed populate=0 time=0.1283s throughput=7.79GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=willneed populate=0 time=0.1304s throughput=7.67GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== mmap MADV_POPULATE_READ
+mode=mmap bytes=1073741824 buf=0 madv=populate populate=0 time=0.1360s throughput=7.35GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=populate populate=0 time=0.1244s throughput=8.04GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=populate populate=0 time=0.1302s throughput=7.68GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=populate populate=0 time=0.1394s throughput=7.17GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=populate populate=0 time=0.1338s throughput=7.47GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== mmap MADV_HUGEPAGE
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1290s throughput=7.75GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1295s throughput=7.72GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1321s throughput=7.57GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1273s throughput=7.86GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1254s throughput=7.97GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+
+## size sweep
+== size 67108864 read buf=65536
+mode=read bytes=67108864 buf=65536 madv=n/a populate=0 time=0.0089s throughput=7.05GiB/s minflt=17 majflt=0 checksum=88bc85d77c3c0000
+mode=read bytes=67108864 buf=65536 madv=n/a populate=0 time=0.0091s throughput=6.84GiB/s minflt=17 majflt=0 checksum=88bc85d77c3c0000
+mode=read bytes=67108864 buf=65536 madv=n/a populate=0 time=0.0090s throughput=6.94GiB/s minflt=17 majflt=0 checksum=88bc85d77c3c0000
+mode=read bytes=67108864 buf=65536 madv=n/a populate=0 time=0.0096s throughput=6.50GiB/s minflt=17 majflt=0 checksum=88bc85d77c3c0000
+mode=read bytes=67108864 buf=65536 madv=n/a populate=0 time=0.0092s throughput=6.79GiB/s minflt=17 majflt=0 checksum=88bc85d77c3c0000
+== size 67108864 mmap lazy
+mode=mmap bytes=67108864 buf=0 madv=none populate=0 time=0.0084s throughput=7.48GiB/s minflt=1026 majflt=0 checksum=88bc85d77c3c0000
+mode=mmap bytes=67108864 buf=0 madv=none populate=0 time=0.0096s throughput=6.54GiB/s minflt=1026 majflt=0 checksum=88bc85d77c3c0000
+mode=mmap bytes=67108864 buf=0 madv=none populate=0 time=0.0078s throughput=8.03GiB/s minflt=1026 majflt=0 checksum=88bc85d77c3c0000
+mode=mmap bytes=67108864 buf=0 madv=none populate=0 time=0.0074s throughput=8.40GiB/s minflt=1026 majflt=0 checksum=88bc85d77c3c0000
+mode=mmap bytes=67108864 buf=0 madv=none populate=0 time=0.0073s throughput=8.51GiB/s minflt=1026 majflt=0 checksum=88bc85d77c3c0000
+== size 268435456 read buf=65536
+mode=read bytes=268435456 buf=65536 madv=n/a populate=0 time=0.0434s throughput=5.77GiB/s minflt=17 majflt=0 checksum=22f2175df0f00000
+mode=read bytes=268435456 buf=65536 madv=n/a populate=0 time=0.0464s throughput=5.39GiB/s minflt=17 majflt=0 checksum=22f2175df0f00000
+mode=read bytes=268435456 buf=65536 madv=n/a populate=0 time=0.0383s throughput=6.52GiB/s minflt=17 majflt=0 checksum=22f2175df0f00000
+mode=read bytes=268435456 buf=65536 madv=n/a populate=0 time=0.0418s throughput=5.97GiB/s minflt=17 majflt=0 checksum=22f2175df0f00000
+mode=read bytes=268435456 buf=65536 madv=n/a populate=0 time=0.0427s throughput=5.85GiB/s minflt=17 majflt=0 checksum=22f2175df0f00000
+== size 268435456 mmap lazy
+mode=mmap bytes=268435456 buf=0 madv=none populate=0 time=0.0420s throughput=5.96GiB/s minflt=4098 majflt=0 checksum=22f2175df0f00000
+mode=mmap bytes=268435456 buf=0 madv=none populate=0 time=0.0375s throughput=6.66GiB/s minflt=4098 majflt=0 checksum=22f2175df0f00000
+mode=mmap bytes=268435456 buf=0 madv=none populate=0 time=0.0398s throughput=6.28GiB/s minflt=4098 majflt=0 checksum=22f2175df0f00000
+mode=mmap bytes=268435456 buf=0 madv=none populate=0 time=0.0427s throughput=5.86GiB/s minflt=4098 majflt=0 checksum=22f2175df0f00000
+mode=mmap bytes=268435456 buf=0 madv=none populate=0 time=0.0383s throughput=6.53GiB/s minflt=4098 majflt=0 checksum=22f2175df0f00000
+== size 1073741824 read buf=65536
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1563s throughput=6.40GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1479s throughput=6.76GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1430s throughput=6.99GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1412s throughput=7.08GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1449s throughput=6.90GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+== size 1073741824 mmap lazy
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1330s throughput=7.52GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1295s throughput=7.72GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1288s throughput=7.76GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1375s throughput=7.27GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1282s throughput=7.80GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+
+## cold page cache (POSIX_FADV_DONTNEED before each timed run)
+== cold read buf=65536
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.3761s throughput=2.66GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.3755s throughput=2.66GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.3829s throughput=2.61GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.3822s throughput=2.62GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.3661s throughput=2.73GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+== cold read buf=1048576
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.3806s throughput=2.63GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.3903s throughput=2.56GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.4289s throughput=2.33GiB/s minflt=269 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.3825s throughput=2.61GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=1048576 madv=n/a populate=0 time=0.3788s throughput=2.64GiB/s minflt=258 majflt=0 checksum=8bc85d77c3c00000
+== cold mmap lazy
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.3602s throughput=2.78GiB/s minflt=16386 majflt=1 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.3605s throughput=2.77GiB/s minflt=16386 majflt=1 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.3579s throughput=2.79GiB/s minflt=16386 majflt=1 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.3639s throughput=2.75GiB/s minflt=16386 majflt=1 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.3568s throughput=2.80GiB/s minflt=16386 majflt=1 checksum=8bc85d77c3c00000
+== cold mmap MAP_POPULATE
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.4054s throughput=2.47GiB/s minflt=16387 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.4025s throughput=2.48GiB/s minflt=16387 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.4122s throughput=2.43GiB/s minflt=16387 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.4053s throughput=2.47GiB/s minflt=16387 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.4063s throughput=2.46GiB/s minflt=16387 majflt=0 checksum=8bc85d77c3c00000
+
+## tmpfs (if /dev/shm has room for a 1 GiB copy)
+== tmpfs mmap MADV_HUGEPAGE
+mode=mmap bytes=1073741824 buf=0 madv=huge populate=0 time=0.1143s throughput=8.75GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+== tmpfs mmap lazy
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1098s throughput=9.11GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000

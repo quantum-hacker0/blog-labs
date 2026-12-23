@@ -1,0 +1,22 @@
+config | runs | median time s | median GiB/s | minflt
+--- | ---: | ---: | ---: | ---:
+read buf=65536 | 5 | 0.1579 | 6.33 | 17
+read buf=1048576 | 5 | 0.1531 | 6.53 | 258
+mmap lazy | 5 | 0.1340 | 7.46 | 16386
+mmap MAP_POPULATE | 5 | 0.1311 | 7.63 | 16386
+mmap MADV_SEQUENTIAL | 5 | 0.1305 | 7.66 | 16386
+mmap MADV_WILLNEED | 5 | 0.1336 | 7.48 | 16386
+mmap MADV_POPULATE_READ | 5 | 0.1338 | 7.47 | 16386
+mmap MADV_HUGEPAGE | 5 | 0.1290 | 7.75 | 16386
+size 67108864 read buf=65536 | 5 | 0.0091 | 6.84 | 17
+size 67108864 mmap lazy | 5 | 0.0078 | 8.03 | 1026
+size 268435456 read buf=65536 | 5 | 0.0427 | 5.85 | 17
+size 268435456 mmap lazy | 5 | 0.0398 | 6.28 | 4098
+size 1073741824 read buf=65536 | 5 | 0.1449 | 6.90 | 17
+size 1073741824 mmap lazy | 5 | 0.1295 | 7.72 | 16386
+cold read buf=65536 | 5 | 0.3761 | 2.66 | 17
+cold read buf=1048576 | 5 | 0.3825 | 2.61 | 258
+cold mmap lazy | 5 | 0.3602 | 2.78 | 16386
+cold mmap MAP_POPULATE | 5 | 0.4054 | 2.47 | 16387
+tmpfs mmap MADV_HUGEPAGE | 1 | 0.1143 | 8.75 | 16386
+tmpfs mmap lazy | 1 | 0.1098 | 9.11 | 16386

@@ -1,0 +1,49 @@
+# perf stat totals include process startup; the minflt= field on the mode= line is the getrusage delta around the timed region
+== mmap_read --mode read --buf 65536
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1614s throughput=6.20GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.2175s throughput=4.60GiB/s minflt=20 majflt=0 checksum=8bc85d77c3c00000
+mode=read bytes=1073741824 buf=65536 madv=n/a populate=0 time=0.1558s throughput=6.42GiB/s minflt=17 majflt=0 checksum=8bc85d77c3c00000
+
+ Performance counter stats for 'taskset -c 2 ./mmap_read /tmp/mmapbench/access.log --mode read --buf 65536' (3 runs):
+
+               148      page-faults                                                             ( +-  0.81% )
+               148      minor-faults                                                            ( +-  0.81% )
+                 0      major-faults                                                          
+        17,795,439      cpu_core/cache-misses/                                                  ( +-  0.52% )  (99.70%)
+       795,061,922      cpu_core/instructions/                                                  ( +-  0.04% )  (99.70%)
+       550,005,795      cpu_core/cycles/                                                        ( +-  7.97% )  (99.70%)
+
+            0.1800 +- 0.0197 seconds time elapsed  ( +- 10.96% )
+
+== mmap_read --mode mmap
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1428s throughput=7.00GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1284s throughput=7.79GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=0 time=0.1263s throughput=7.92GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+
+ Performance counter stats for 'taskset -c 2 ./mmap_read /tmp/mmapbench/access.log --mode mmap' (3 runs):
+
+            16,520      page-faults                                                             ( +-  0.00% )
+            16,520      minor-faults                                                            ( +-  0.00% )
+                 0      major-faults                                                          
+        17,421,098      cpu_core/cache-misses/                                                  ( +-  0.27% )  (99.60%)
+     1,054,070,760      cpu_core/instructions/                                                  ( +-  0.01% )  (99.60%)
+       493,539,536      cpu_core/cycles/                                                        ( +-  1.70% )  (99.60%)
+
+           0.13418 +- 0.00525 seconds time elapsed  ( +-  3.91% )
+
+== mmap_read --mode mmap --populate
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1432s throughput=6.99GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1352s throughput=7.40GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+mode=mmap bytes=1073741824 buf=0 madv=none populate=1 time=0.1338s throughput=7.47GiB/s minflt=16386 majflt=0 checksum=8bc85d77c3c00000
+
+ Performance counter stats for 'taskset -c 2 ./mmap_read /tmp/mmapbench/access.log --mode mmap --populate' (3 runs):
+
+               134      page-faults                                                             ( +-  0.25% )
+               134      minor-faults                                                            ( +-  0.25% )
+                 0      major-faults                                                          
+        17,121,154      cpu_core/cache-misses/                                                  ( +-  0.02% )  (99.61%)
+     1,222,090,543      cpu_core/instructions/                                                  ( +-  0.04% )  (99.61%)
+       502,430,113      cpu_core/cycles/                                                        ( +-  0.43% )  (99.61%)
+
+           0.13889 +- 0.00282 seconds time elapsed  ( +-  2.03% )
+
