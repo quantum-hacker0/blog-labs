@@ -1,0 +1,30 @@
+environment: {"python": "3.10.19", "dnspython": "2.8.0", "kernel": "6.8.0-149-generic", "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35", "cpu": "12th Gen Intel(R) Core(TM) i5-1235U", "mem_total_kb": 7848792, "dnsmasq_version": "Dnsmasq version 2.90  Copyright (c) 2000-2024 Simon Kelley", "dnsmasq_compile_options": "Compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth cryptohash DNSSEC loop-detect inotify dumpfile", "resolver": "dnsmasq", "resolver_port": 5300, "upstream_port": 5301, "cache_size": 1000, "hits": 2000, "misses": 200, "ttl_poll_seconds": 0.2}
+
+== cache hit vs miss vs direct upstream (microseconds) ==
+path                 n     min    median    mean     p95     p99     max
+dnsmasq cache hit     2000   134.7     143.9   197.5   361.9   531.9    979.1
+dnsmasq miss           200   938.4    1408.8  1454.6  1903.8  2138.4   2204.8
+direct upstream        200   839.9    1282.7  1315.4  1698.1  1989.8   2113.3
+upstream queries: hit name 1 for 2000 client hits; miss names 200 for 200 misses
+
+
+== spaced cache hits (0.2s between queries) ==
+n=50 median_us=1687.92 p95_us=2382.95 upstream_queries=1
+
+== TTL expiry ==
+ttl_s  client_q  upstream_q  first_requery_ms  early_ms  cached_hit_median_us
+    1        16           4             607.4     392.6               1929.72
+    2        21           3            1624.3     375.7               1806.64
+    5        36           2            4462.4     537.6               1889.82
+
+== TTL=1 expiry alignment (5 trials, 50ms poll) ==
+first_requery_ms=113.1 early_ms=886.9 upstream_queries=2
+first_requery_ms=1001.2 early_ms=-1.2 upstream_queries=2
+first_requery_ms=952.3 early_ms=47.7 upstream_queries=2
+first_requery_ms=1008.4 early_ms=-8.4 upstream_queries=2
+first_requery_ms=1008.8 early_ms=-8.8 upstream_queries=2
+
+== negative caching (NXDOMAIN, SOA minimum 2s) ==
+client_queries=21 upstream_queries=3 first_requery_ms=1419.7 early_ms=580.3 nxdomain_responses=21 cached_hit_median_us=2127.34
+
+wrote results/results.json
