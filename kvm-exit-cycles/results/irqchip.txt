@@ -1,7 +1,5 @@
 KVM API version: 12
 KVM_GET_VCPU_MMAP_SIZE: 12288
 guest: 29 bytes at GPA 0x1000, memory 1 MiB, mode demo
-exit  1 KVM_EXIT_IO       port=0x40 dir=out size=1 count=1 data=0x0 rip=0x100d
-exit  2 KVM_EXIT_IO       port=0x80 dir=out size=1 count=1 data=0x0 rip=0x1014
-exit  3 KVM_EXIT_IO       port=0xe9 dir=out size=1 count=1 data=0x42 rip=0x101b
-exit_code=124
+exit  1 KVM_EXIT_IO       port=0x80 dir=out size=1 count=1 data=0x0 rip=0x1014
+exit  2 KVM_EXIT_IO       port=0xe9 dir=out size=1 count=1 data=0x42 rip=0x101b

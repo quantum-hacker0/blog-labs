@@ -13,7 +13,7 @@ for m in io mmio cpuid; do
 done
 
 set +e
-IRQCHIP=1 timeout 2 stdbuf -oL ./kvmlab irqchip.bin > results/irqchip.txt 2>&1
+IRQCHIP=1 PIT=1 timeout 2 stdbuf -oL ./kvmlab irqchip.bin > results/irqchip.txt 2>&1
 echo "exit_code=$?" >> results/irqchip.txt
 set -e
 
